@@ -113,7 +113,7 @@ final class ItemBuilder
             ],
             'variant' => array_column(array_values($attributes), 'value', 'group'),
             'shipping' => $map['shipping'] === 'carriers'
-                ? $this->shipping->cost($feed, $idProduct, $weight, $netPrice, (bool) $map['tax'])
+                ? $this->shipping->cost($feed, $idProduct, $weight, $netPrice, (bool) $map['tax'], $prices['final'])
                 : null,
         ];
     }

@@ -21,9 +21,11 @@ own. More assistants can be added later as separate feed types.
 ## Features
 
 - **Feeds for ChatGPT.** One feed per country, language and currency, in the OpenAI
-  product feed format, as JSON Lines or CSV. Only the chosen format is built.
-- **Fixed address with a key.** Business Hub fetches the feed from it (the "hosted URL"
-  delivery). A new key can be created at any time; the old address stops working at
+  product feed format, as gzip-compressed JSON Lines (`.jsonl.gz`) or CSV. Only the
+  chosen format is built.
+- **Fixed address with a key**, ending with the file name
+  (`/aifeed/<id>/<key>/products.jsonl.gz`). Business Hub fetches the feed from it (the
+  "hosted URL" delivery). A new key can be created at any time; the old address stops working at
   once. Drafts are not served.
 - **Checked before it goes out.** Every product is marked ready, with a warning, or
   rejected, with the reason: no brand, no image, an image that is not JPEG or PNG,
@@ -39,9 +41,11 @@ own. More assistants can be added later as separate feed types.
   stock is allowed, pre-order when a future availability date is set.
 - **Shipping cost per product.** Calculated like the cart: the cheapest carrier that
   delivers to the feed country, by weight or price range, with the handling fee, the
-  product's additional shipping cost and the carrier's tax. Products shipped by a
-  module carrier (its price is computed by that module) go without a shipping cost and
-  get a warning. Store pickup does not count as delivery.
+  product's additional shipping cost and the carrier's tax. The DPD module carrier
+  (`dpdshipping`) is priced from its own special price table by weight. Products
+  shipped by another module carrier (its price is computed by that module) go without
+  a shipping cost and get a warning. Store pickup does not count as delivery. A default
+  carrier in the mapping prices products without carriers of their own.
 - **Returns and shop pages.** Return window and links to the return policy, privacy
   policy and terms pages.
 - **Built in the background.** The cron rebuilds active feeds when products change, at
@@ -132,7 +136,7 @@ module in the Module Manager.
   images, identifiers); **`Catalog\Shipping`** calculates the shipping cost.
 - **`Agent\ChatGpt`** turns an item into an OpenAI feed row and checks it. A new
   assistant is a new class implementing `Agent\AgentInterface`, listed in `Agent\Agents`.
-- **`Export\Writer`** writes JSON Lines or CSV. Files live in the module's `storage/`
+- **`Export\Writer`** writes JSON Lines (compressed with gzip when the build ends) or CSV. Files live in the module's `storage/`
   folder, closed to direct access, and are served only by the `feed` front controller
   after the key is checked.
 - **Front controllers** `feed` (the file) and `cron` (the schedule).

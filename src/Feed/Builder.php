@@ -197,7 +197,16 @@ final class Builder
         $part = FileStore::partPath($feed->id, $feed->key, $feed->format);
         $final = FileStore::path($feed->id, $feed->key, $feed->format);
 
-        if (!@rename($part, $final)) {
+        // JSON Lines idzie skompresowany: plik `.gz` powstaje obok i dopiero gotowy
+        // zastępuje poprzedni, tak jak nieskompresowany CSV.
+        if ($feed->format === 'csv') {
+            $done = @rename($part, $final);
+        } else {
+            $done = FileStore::gzip($part, $final . '.tmp') && @rename($final . '.tmp', $final);
+            @unlink($part);
+        }
+
+        if (!$done) {
             return $this->fail($feed, 'The module cannot replace the feed file.');
         }
 

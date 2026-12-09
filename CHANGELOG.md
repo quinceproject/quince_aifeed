@@ -4,6 +4,31 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-09
+
+### Changed
+
+- **JSON Lines is served compressed, as `.jsonl.gz`.** ChatGPT Business Hub accepts
+  JSON Lines only gzip-compressed (`.parquet`, `.jsonl.gz`, `.csv.gz`, `.tsv.gz`, or
+  uncompressed `.csv` and `.tsv`). CSV stays uncompressed. The update compresses the
+  existing file, so the feed keeps working until the next build.
+- **The feed address ends with the file name**, for example
+  `https://shop.example/aifeed/1/<key>/products.jsonl.gz` or `.../products.csv`, so
+  Business Hub recognises the format. The previous address keeps working.
+- **The shipping cost is the carrier's rate plus the product's additional shipping
+  cost**, also for the DPD module carrier.
+
+### Added
+
+- **Shipping cost for the DPD module.** Products shipped by the DPD carrier
+  (`dpdshipping`) with its special prices switched on get the DPD rate for their
+  weight and the feed country, with the cash on delivery fee for the COD service and
+  the carrier's tax. Before, these products went without a shipping
+  cost.
+- **Default carrier** in the feed mapping (Shipping). Products without carriers of
+  their own are priced with it, and so are products that can go with it among other
+  carriers. "Cheapest available" keeps the previous behaviour.
+
 ## [0.1.0] - 2026-12-09
 
 First version.

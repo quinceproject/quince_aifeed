@@ -283,7 +283,7 @@ final class ChatGptController extends PanelController
         }
 
         $response = new BinaryFileResponse($path);
-        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, 'chatgpt-' . strtolower($feed->country) . '-' . strtolower($feed->currencyIso) . '.' . $feed->format);
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, 'chatgpt-' . strtolower($feed->country) . '-' . strtolower($feed->currencyIso) . '.' . FileStore::extension($feed->format));
 
         return $response;
     }
@@ -493,7 +493,16 @@ final class ChatGptController extends PanelController
             'name' => (string) $p['meta_title'],
         ], \CMS::getCMSPages($feed->idLang, null, true, $feed->idShop) ?: []);
 
-        return ['mapping' => $feed->mapping, 'imageTypes' => $types, 'cmsPages' => $pages];
+        // Przewoźnicy do wyboru domyślnego: aktywni w sklepie, bez odbioru osobistego (nazwa „0”).
+        $carriers = array_map(static fn (array $c): array => [
+            'id' => (int) $c['id_reference'],
+            'name' => (string) $c['name'],
+        ], array_values(array_filter(
+            \Carrier::getCarriers($feed->idLang, true, false, false, null, \Carrier::ALL_CARRIERS),
+            static fn (array $c): bool => (string) $c['name'] !== '0'
+        )));
+
+        return ['mapping' => $feed->mapping, 'imageTypes' => $types, 'cmsPages' => $pages, 'carriers' => $carriers];
     }
 
     /** @return array<string,mixed> */

@@ -88,13 +88,14 @@ class Quince_Aifeed extends Module
         'actionAttributeCombinationSave',
         'actionAttributeCombinationDelete',
         'actionObjectShopDeleteAfter',
+        'moduleRoutes',
     ];
 
     public function __construct()
     {
         $this->name = 'quince_aifeed';
         $this->tab = 'market_place';
-        $this->version = '0.1.0';
+        $this->version = '0.1.1';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.2', 'max' => '9.99.99'];
@@ -195,6 +196,29 @@ class Quince_Aifeed extends Module
     public function hookActionAttributeCombinationDelete(): void
     {
         $this->markChanged();
+    }
+
+    /**
+     * Adres feedu z nazwą pliku na końcu: `aifeed/<id>/<klucz>/products.jsonl.gz`
+     * albo `.../products.csv`. ChatGPT Business Hub rozpoznaje format po końcówce
+     * adresu. Bez przyjaznych adresów zostaje `module/quince_aifeed/feed?...`.
+     *
+     * @return array<string,array<string,mixed>>
+     */
+    public function hookModuleRoutes(): array
+    {
+        return [
+            'module-quince_aifeed-feed' => [
+                'controller' => 'feed',
+                'rule' => 'aifeed/{id}/{key}/{file}',
+                'keywords' => [
+                    'id' => ['regexp' => '[0-9]+', 'param' => 'id'],
+                    'key' => ['regexp' => '[a-f0-9]+', 'param' => 'key'],
+                    'file' => ['regexp' => 'products\.(?:jsonl\.gz|csv)', 'param' => 'file'],
+                ],
+                'params' => ['fc' => 'module', 'module' => 'quince_aifeed', 'controller' => 'feed'],
+            ],
+        ];
     }
 
     /** @param array{object?:object} $params */

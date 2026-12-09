@@ -18,7 +18,10 @@ use Quince\AiFeed\Storage\FileStore;
 use Quince\AiFeed\Storage\Log;
 
 /**
- * Plik feedu pod stałym adresem: `module/quince_aifeed/feed?id=<id>&key=<klucz>`.
+ * Plik feedu pod stałym adresem `aifeed/<id>/<klucz>/products.jsonl.gz` (albo `.csv`),
+ * z trasą modułu z `hookModuleRoutes`; bez przyjaznych adresów
+ * `module/quince_aifeed/feed?id=<id>&key=<klucz>`. Adres kończy się nazwą pliku,
+ * bo ChatGPT Business Hub rozpoznaje format po końcówce.
  *
  * Ten adres sklepikarz wkleja w Business Hub (dostawa „hosted URL”). Szkic i zły
  * klucz dają 404. Wstrzymany feed wydaje ostatni gotowy plik. Plik jest wysyłany
@@ -58,9 +61,9 @@ class Quince_AifeedFeedModuleFrontController extends ModuleFrontController
             ob_end_clean();
         }
 
-        header('Content-Type: ' . ($feed->format === 'csv' ? 'text/csv' : 'application/jsonl') . '; charset=utf-8');
+        header('Content-Type: ' . ($feed->format === 'csv' ? 'text/csv; charset=utf-8' : 'application/gzip'));
         header('Content-Length: ' . filesize($path));
-        header('Content-Disposition: inline; filename="products-' . strtolower($feed->country) . '.' . $feed->format . '"');
+        header('Content-Disposition: inline; filename="products.' . FileStore::extension($feed->format) . '"');
         header('Last-Modified: ' . gmdate('D, d M Y H:i:s', (int) filemtime($path)) . ' GMT');
         header('Cache-Control: no-cache');
         header('X-Robots-Tag: noindex');

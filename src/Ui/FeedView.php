@@ -18,6 +18,7 @@ if (!defined('_PS_VERSION_')) {
 use Context;
 use Quince\AiFeed\Feed\Feed;
 use Quince\AiFeed\Feed\Options;
+use Quince\AiFeed\Storage\FileStore;
 
 /**
  * Feed w postaci dla szablonów: etykieta „Polska · polski · PLN”, adres pliku,
@@ -58,7 +59,11 @@ final class FeedView
 
     public static function url(Feed $feed): string
     {
-        return Context::getContext()->link->getModuleLink('quince_aifeed', 'feed', ['id' => $feed->id, 'key' => $feed->key], true, null, $feed->idShop);
+        return Context::getContext()->link->getModuleLink('quince_aifeed', 'feed', [
+            'id' => $feed->id,
+            'key' => $feed->key,
+            'file' => 'products.' . FileStore::extension($feed->format),
+        ], true, null, $feed->idShop);
     }
 
     public static function cronUrl(int $idShop): string

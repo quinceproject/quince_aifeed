@@ -113,8 +113,21 @@
                         <label class="qc-seg-btn"><input type="radio" value="none" x-model="m.shipping">{{ 'Do not send'|trans }}</label>
                     </div>
                 </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:140px 1fr" x-show="m.shipping==='carriers'">
+                    <label class="qc-set-title" for="qaf-carrier">{{ 'Default carrier'|trans }}</label>
+                    <div>
+                        <div class="qc-select-wrap">
+                            <select id="qaf-carrier" class="qc-field-base qc-select qc-focusable" x-model.number="m.carrier">
+                                <option value="0">{{ 'Cheapest available'|trans }}</option>
+                                {% for c in carriers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+                            </select>
+                            {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                        </div>
+                        <div class="qc-hint">{{ 'Used for products without their own carriers, and for products that can go with it among others.'|trans }}</div>
+                    </div>
+                </div>
                 <div class="qc-grid-row qi-row" style="grid-template-columns:1fr" x-show="m.shipping==='carriers'">
-                    <div class="qc-line">{{ 'The cost is calculated like in the cart: the cheapest carrier that delivers the product to the feed country, with its price for the product\'s weight or price, handling fee and tax. Products without a calculated cost get a warning.'|trans }}</div>
+                    <div class="qc-line">{{ 'The cost is the carrier\'s rate for the product\'s weight or price plus the product\'s additional shipping cost, with tax. Products without a calculated cost get a warning.'|trans }}</div>
                 </div>
             </div>
 

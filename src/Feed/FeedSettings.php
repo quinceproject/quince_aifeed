@@ -57,6 +57,7 @@ final class FeedSettings
             'variants' => 'combinations',
             'tax' => true,
             'shipping' => 'carriers',
+            'carrier' => 0,
             'returns' => true,
             'return_days' => 14,
             'return_page' => 0,
@@ -144,7 +145,7 @@ final class FeedSettings
             $out['return_days'] = max(1, min(365, (int) $raw['return_days']));
         }
 
-        foreach (['return_page', 'privacy_page', 'tos_page'] as $key) {
+        foreach (['return_page', 'privacy_page', 'tos_page', 'carrier'] as $key) {
             if (isset($raw[$key])) {
                 $out[$key] = max(0, (int) $raw[$key]);
             }

@@ -47,15 +47,45 @@ final class FileStore
         return true;
     }
 
+    /**
+     * Końcówka pliku i adresu. ChatGPT Business Hub przyjmuje JSON Lines tylko
+     * skompresowane (`.jsonl.gz`), a CSV także bez kompresji.
+     */
+    public static function extension(string $format): string
+    {
+        return $format === 'csv' ? 'csv' : 'jsonl.gz';
+    }
+
     /** Nazwa pliku z losowym kluczem feedu: zgadnięcie adresu w katalogu nic nie daje. */
     public static function path(int $idFeed, string $key, string $format): string
     {
-        return self::dir() . 'feed-' . $idFeed . '-' . preg_replace('/[^a-z0-9]/', '', $key) . '.' . ($format === 'csv' ? 'csv' : 'jsonl');
+        return self::dir() . 'feed-' . $idFeed . '-' . preg_replace('/[^a-z0-9]/', '', $key) . '.' . self::extension($format);
     }
 
+    /** Plik w budowie: zawsze nieskompresowany, kompresja dopiero po ostatniej paczce. */
     public static function partPath(int $idFeed, string $key, string $format): string
     {
-        return self::path($idFeed, $key, $format) . '.part';
+        return self::dir() . 'feed-' . $idFeed . '-' . preg_replace('/[^a-z0-9]/', '', $key) . '.' . ($format === 'csv' ? 'csv' : 'jsonl') . '.part';
+    }
+
+    /** Kompresja gzip strumieniem, bez wczytywania pliku do pamięci. */
+    public static function gzip(string $from, string $to): bool
+    {
+        $in = @fopen($from, 'rb');
+        $out = @gzopen($to, 'wb6');
+
+        if ($in === false || $out === false) {
+            return false;
+        }
+
+        while (!feof($in)) {
+            gzwrite($out, (string) fread($in, 1048576));
+        }
+
+        fclose($in);
+        gzclose($out);
+
+        return true;
     }
 
     /** Usuwa wszystkie pliki jednego feedu (po zmianie klucza, formatu albo usunięciu feedu). */

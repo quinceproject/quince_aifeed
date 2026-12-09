@@ -206,6 +206,10 @@
         <source>ChatGPT shows up to 150 characters of the title. Longer titles are shortened.</source>
         <target>ChatGPT pokazuje do 150 znaków tytułu. Dłuższe tytuły są skracane.</target>
       </trans-unit>
+      <trans-unit id="37caad81ff3a27beb677dadca5bc8e73">
+        <source>Cheapest available</source>
+        <target>Najtańszy dostępny</target>
+      </trans-unit>
       <trans-unit id="060bf2d587991d8f090a1309b285291c">
         <source>Check</source>
         <target>Sprawdzenie</target>
@@ -289,6 +293,10 @@
       <trans-unit id="e49638633378d3c21dd1c395b1920aab">
         <source>Days to return</source>
         <target>Dni na zwrot</target>
+      </trans-unit>
+      <trans-unit id="bff13ed1cd5b83b03f024f1eb6524337">
+        <source>Default carrier</source>
+        <target>Domyślny przewoźnik</target>
       </trans-unit>
       <trans-unit id="08cc15976b73872cf905e62d42379fb5">
         <source>Description from</source>
@@ -894,6 +902,10 @@
         <source>The cost is calculated like in the cart: the cheapest carrier that delivers the product to the feed country, with its price for the product's weight or price, handling fee and tax. Products without a calculated cost get a warning.</source>
         <target>Koszt jest liczony jak w koszyku: najtańszy przewoźnik, który dowozi produkt do kraju feedu, z jego ceną dla wagi albo ceny produktu, opłatą za obsługę i podatkiem. Produkty bez wyliczonego kosztu dostają ostrzeżenie.</target>
       </trans-unit>
+      <trans-unit id="11be12c20353f8736bdf4982513b61ec">
+        <source>The cost is the carrier's rate for the product's weight or price plus the product's additional shipping cost, with tax. Products without a calculated cost get a warning.</source>
+        <target>Koszt to stawka przewoźnika dla wagi albo ceny produktu plus dodatkowy koszt wysyłki produktu, z podatkiem. Produkty bez wyliczonego kosztu dostają ostrzeżenie.</target>
+      </trans-unit>
       <trans-unit id="32d08d1c38177ca3d4046f99df1efe4c">
         <source>The cron rebuilds active feeds when products have changed.</source>
         <target>Cron przebudowuje aktywne feedy, gdy zmieniły się produkty.</target>
@@ -993,6 +1005,10 @@
       <trans-unit id="c227ad77f168e7fd3e21583b324eddf4">
         <source>Unsaved changes</source>
         <target>Niezapisane zmiany</target>
+      </trans-unit>
+      <trans-unit id="b0f35ad77ae3a7ac7386149d5e492be4">
+        <source>Used for products without their own carriers, and for products that can go with it among others.</source>
+        <target>Dla produktów bez przypisanych przewoźników oraz dla produktów, które mogą jechać nim obok innych.</target>
       </trans-unit>
       <trans-unit id="f4ad223145e2ee7de8c5b202f528b399">
         <source>Variables: {name}, {brand}, {reference}, {attributes}</source>

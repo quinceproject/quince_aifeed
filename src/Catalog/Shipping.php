@@ -32,9 +32,19 @@ use Quince\AiFeed\Feed\Feed;
  *
  * Odbiór osobisty (przewoźnik o nazwie „0”) nie jest dostawą i nie wchodzi do liczenia.
  *
+ * Domyślny przewoźnik z mapowania feedu (`carrier`, id_reference): produkt bez
+ * przypisanych przewoźników jest liczony według niego, a produkt z kilkoma, gdy
+ * domyślny jest wśród nich, też. Koszt to zawsze stawka przewoźnika i dodatkowy
+ * koszt wysyłki produktu.
+ *
+ * Przewoźnik modułu DPD (`dpdshipping`) z włączonymi cenami specjalnymi: stawka
+ * z tabeli `dpdshipping_special_price` dla wagi jednej sztuki, kraju feedu i ceny, jak
+ * w `GetSpecialPriceHandler::getPrice()` tego modułu; za pobraniem z dopłatą. Moduł DPD
+ * zwraca kwotę netto w PLN, a podatek przewoźnika dokłada PrestaShop, tak jak tutaj.
+ *
  * Zwracamy null (pole pominięte, „koszt nieznany”), gdy:
- * - wśród przewoźników produktu jest przewoźnik modułu (np. DPD): jego cenę liczy
- *   moduł przewoźnika, nie znamy jej, a podanie tylko droższego przewoźnika wprowadzałoby w błąd,
+ * - wśród przewoźników produktu jest przewoźnik innego modułu: jego cenę liczy moduł,
+ *   nie znamy jej, a podanie tylko droższego przewoźnika wprowadzałoby w błąd,
  * - żaden przewoźnik nie dowozi do kraju feedu.
  */
 final class Shipping
@@ -44,19 +54,29 @@ final class Shipping
 
     /**
      * @param float $price cena produktu netto w walucie domyślnej sklepu (przewoźnicy liczeni od ceny)
+     * @param float $gross cena produktu w walucie feedu, tak jak idzie w feedzie (reguły cenowe DPD)
      */
-    public function cost(Feed $feed, int $idProduct, float $weight, float $price, bool $withTax): ?float
+    public function cost(Feed $feed, int $idProduct, float $weight, float $price, bool $withTax, float $gross = 0.0): ?float
     {
         $references = $this->carrierReferences($feed->idShop, $idProduct);
         $all = $this->cache['carriers.' . $feed->idShop] ??= $this->loadCarriers($feed->idShop);
-        $carriers = $references === [] ? array_values($all) : array_values(array_intersect_key($all, array_flip($references)));
+        $default = (int) ($feed->mapping['carrier'] ?? 0);
+
+        // Domyślny przewoźnik z mapowania: produkt bez przypisanych przewoźników liczymy
+        // według niego, a produkt z kilkoma, gdy domyślny jest wśród nich, też według niego.
+        // Bez domyślnego (0): najtańszy z dostępnych.
+        if ($default > 0 && isset($all[$default]) && ($references === [] || in_array($default, $references, true))) {
+            $carriers = [$all[$default]];
+        } else {
+            $carriers = $references === [] ? array_values($all) : array_values(array_intersect_key($all, array_flip($references)));
+        }
 
         if ($carriers === []) {
             return null;
         }
 
         foreach ($carriers as $carrier) {
-            if ($carrier['module']) {
+            if ($carrier['module'] && !$this->isDpdPriced($feed->idShop, $carrier)) {
                 return null;
             }
         }
@@ -71,7 +91,15 @@ final class Shipping
         $best = null;
 
         foreach ($carriers as $carrier) {
-            $cost = $this->carrierCost($feed->idShop, $carrier, $idZone, $weight, $price, $extra);
+            // Stawka przewoźnika + dodatkowy koszt wysyłki produktu, także przy DPD
+            // (decyzja sklepu: koszyk z modułem DPD dodatkowego kosztu nie dolicza).
+            $cost = $carrier['module']
+                ? $this->dpdCost($feed, $carrier, $idZone, $weight, $gross)
+                : $this->carrierCost($feed->idShop, $carrier, $idZone, $weight, $price, $extra);
+
+            if ($cost !== null && $carrier['module'] && $cost > 0) {
+                $cost += $extra;
+            }
 
             if ($cost === null) {
                 continue;
@@ -90,6 +118,104 @@ final class Shipping
     public function reset(): void
     {
         $this->cache = [];
+    }
+
+    /** Przewoźnik modułu DPD, którego cenę umiemy policzyć z tabeli cen specjalnych. */
+    private function isDpdPriced(int $idShop, array $carrier): bool
+    {
+        return $carrier['external'] === 'dpdshipping'
+            && (string) Configuration::get('SPECIAL_PRICE_ENABLED', null, null, $idShop) === '1'
+            && isset($this->dpdTypes($idShop)[(int) $carrier['id']]);
+    }
+
+    /**
+     * Stawka DPD netto w walucie domyślnej sklepu, null = DPD nie dowiezie.
+     *
+     * Jak koszyk: przewoźnik obsługuje strefę, waga mieści się w jego przedziałach
+     * w PrestaShopie (inaczej PrestaShop go ukrywa, zanim moduł policzy cenę),
+     * potem pierwsza reguła DPD dla kraju (albo „*”), w której mieszczą się waga i cena.
+     *
+     * @param array<string,mixed> $carrier
+     */
+    private function dpdCost(Feed $feed, array $carrier, int $idZone, float $weight, float $gross): ?float
+    {
+        $idCarrier = (int) $carrier['id'];
+
+        if (!$this->servesZone($idCarrier, $idZone)) {
+            return null;
+        }
+
+        if ($carrier['needRange'] && $this->rangePrice($idCarrier, $idZone, $weight, true, (int) $carrier['rangeBehavior']) === null) {
+            return null;
+        }
+
+        // Darmowa dostawa sklepu od kwoty albo wagi: PrestaShop zeruje koszt, zanim zapyta moduł.
+        $freePrice = (float) Configuration::get('PS_SHIPPING_FREE_PRICE', null, null, $feed->idShop);
+        $freeWeight = (float) Configuration::get('PS_SHIPPING_FREE_WEIGHT', null, null, $feed->idShop);
+
+        if (($freeWeight > 0 && $weight >= $freeWeight) || ($freePrice > 0 && $gross / max(0.000001, $this->currencyRate($feed)) >= $freePrice)) {
+            return 0.0;
+        }
+
+        $type = $this->dpdTypes($feed->idShop)[$idCarrier];
+        $pln = (int) \Currency::getIdByIsoCode('PLN', $feed->idShop);
+        $toPln = $pln > 0 && $pln !== $feed->idCurrency ? $this->rate($pln) / max(0.000001, $this->rate($feed->idCurrency)) : 1.0;
+        $total = $gross * $toPln;
+
+        foreach ($this->dpdRules($feed->idShop, $type) as $rule) {
+            if (($rule['iso'] === $feed->country || $rule['iso'] === '*')
+                && $rule['priceFrom'] <= $total && $rule['priceTo'] > $total
+                && $rule['weightFrom'] <= $weight && $rule['weightTo'] > $weight) {
+                $plnPrice = $rule['parcel'] + (str_ends_with($type, '_COD') ? $rule['cod'] : 0.0);
+                $default = (int) Configuration::get('PS_CURRENCY_DEFAULT', null, null, $feed->idShop);
+
+                // Stawka jest w PLN; dalej liczymy w walucie domyślnej sklepu, jak resztę.
+                return $pln > 0 && $pln !== $default ? $plnPrice * $this->rate($default) / max(0.000001, $this->rate($pln)) : $plnPrice;
+            }
+        }
+
+        return null;
+    }
+
+    /** @return array<int,string> id_carrier => typ usługi DPD, tylko aktywne */
+    private function dpdTypes(int $idShop): array
+    {
+        if (!isset($this->cache['dpdTypes.' . $idShop])) {
+            $out = [];
+
+            try {
+                foreach (Db::getInstance()->executeS('SELECT `id_carrier`, `type` FROM `' . _DB_PREFIX_ . 'dpdshipping_carrier`
+                    WHERE `active` = 1 AND `id_shop` = ' . $idShop) ?: [] as $row) {
+                    $out[(int) $row['id_carrier']] = (string) $row['type'];
+                }
+            } catch (\Throwable $e) {
+                // Bez modułu DPD tabeli nie ma.
+            }
+
+            $this->cache['dpdTypes.' . $idShop] = $out;
+        }
+
+        return $this->cache['dpdTypes.' . $idShop];
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function dpdRules(int $idShop, string $type): array
+    {
+        return $this->cache['dpdRules.' . $idShop . '.' . $type] ??= array_map(static fn (array $r): array => [
+            'iso' => strtoupper((string) $r['iso_country']),
+            'priceFrom' => (float) $r['price_from'],
+            'priceTo' => (float) $r['price_to'],
+            'weightFrom' => (float) $r['weight_from'],
+            'weightTo' => (float) $r['weight_to'],
+            'parcel' => (float) $r['parcel_price'],
+            'cod' => (float) $r['cod_price'],
+        ], Db::getInstance()->executeS('SELECT * FROM `' . _DB_PREFIX_ . 'dpdshipping_special_price`
+            WHERE `id_shop` = ' . $idShop . ' AND `carrier_type` = "' . pSQL($type) . '" ORDER BY `id` ASC') ?: []);
+    }
+
+    private function rate(int $idCurrency): float
+    {
+        return $this->cache['cr.' . $idCurrency] ??= (float) Db::getInstance()->getValue('SELECT `conversion_rate` FROM `' . _DB_PREFIX_ . 'currency` WHERE `id_currency` = ' . $idCurrency) ?: 1.0;
     }
 
     /** @param array<string,mixed> $carrier */
@@ -132,7 +258,7 @@ final class Shipping
         $default = (int) Configuration::get('PS_SHIPPING_METHOD', null, null, $idShop) ? 'weight' : 'price';
         $handling = (float) Configuration::get('PS_SHIPPING_HANDLING', null, null, $idShop);
         $rows = Db::getInstance()->executeS('SELECT c.`id_carrier`, c.`id_reference`, c.`name`, c.`is_free`, c.`is_module`,
-                c.`shipping_external`, c.`shipping_method`, c.`range_behavior`, c.`shipping_handling`
+                c.`shipping_external`, c.`external_module_name`, c.`need_range`, c.`shipping_method`, c.`range_behavior`, c.`shipping_handling`
             FROM `' . _DB_PREFIX_ . 'carrier` c
             INNER JOIN `' . _DB_PREFIX_ . 'carrier_shop` cs ON cs.`id_carrier` = c.`id_carrier` AND cs.`id_shop` = ' . $idShop . '
             WHERE c.`active` = 1 AND c.`deleted` = 0') ?: [];
@@ -149,6 +275,8 @@ final class Shipping
                 'id' => (int) $r['id_carrier'],
                 'free' => (int) $r['is_free'] === 1 || (int) $r['shipping_method'] === 3,
                 'module' => (int) $r['is_module'] === 1 || (int) $r['shipping_external'] === 1,
+                'external' => (string) $r['external_module_name'],
+                'needRange' => (int) $r['need_range'] === 1,
                 'method' => match ((int) $r['shipping_method']) {
                     1 => 'weight',
                     2 => 'price',
