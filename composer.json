@@ -1,0 +1,23 @@
+{
+    "name": "quinceproject/aifeed",
+    "description": "Quince AI Feed: product feeds for AI shopping assistants in PrestaShop 9",
+    "type": "prestashop-module",
+    "license": "OSL-3.0",
+    "authors": [
+        {
+            "name": "Quince Project",
+            "email": "quinceproject@proton.me"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Quince\\AiFeed\\": "src/"
+        }
+    },
+    "config": {
+        "prepend-autoloader": false
+    }
+}

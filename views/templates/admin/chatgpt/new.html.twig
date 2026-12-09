@@ -1,0 +1,100 @@
+{# Nowy feed: 1:1 z prototypu (tab==='new'). #}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+<div class="qc-settings-list" x-data="QAFScreens.newFeed({{ {
+        createUrl: path('quince_aifeed_feed_create'),
+        cancelUrl: feed ? path('quince_aifeed_chatgpt', {'feed': feed.id}) : '',
+        defaults: defaults,
+        existing: existing
+     }|json_encode }})">
+    <div class="qc-head" style="margin-bottom:0">
+        <div>
+            <div class="qc-set-title" style="font-size:var(--text-lg)">{{ 'New feed'|trans }}</div>
+            <div class="qc-head-desc">{{ 'One feed per country, language and currency. Use the same country and currency you chose in ChatGPT Business Hub.'|trans }}</div>
+        </div>
+    </div>
+
+    <div class="qc-cols">
+        <div class="qc-grid">
+            <div class="qi-head"><div class="qc-set-title">{{ 'Where it is shown'|trans }}</div></div>
+            <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                <div class="qc-fieldgrid">
+                    <div class="qc-span">
+                        <label class="qc-label" for="qaf-country">{{ 'Country'|trans }}</label>
+                        <div class="qc-select-wrap">
+                            <select id="qaf-country" class="qc-field-base qc-select qc-focusable" x-model="form.country">
+                                {% for c in countries %}<option value="{{ c.iso }}">{{ c.name }}</option>{% endfor %}
+                            </select>
+                            {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="qc-label" for="qaf-lang">{{ 'Language'|trans }}</label>
+                        <div class="qc-select-wrap">
+                            <select id="qaf-lang" class="qc-field-base qc-select qc-focusable" x-model.number="form.id_lang">
+                                {% for l in languages %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}
+                            </select>
+                            {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="qc-label" for="qaf-currency">{{ 'Currency'|trans }}</label>
+                        <div class="qc-select-wrap">
+                            <select id="qaf-currency" class="qc-field-base qc-select qc-focusable" x-model.number="form.id_currency">
+                                {% for c in currencies %}<option value="{{ c.id }}">{{ c.iso }}</option>{% endfor %}
+                            </select>
+                            {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                        </div>
+                    </div>
+                </div>
+                <div class="qc-alert qc-alert-danger" x-show="exists()" x-cloak>
+                    {{ icons.icon('alertCircle', 18, 'qc-alert-icon') }}
+                    <div>{{ 'A feed for this country, language and currency already exists. Change one of them.'|trans }}</div>
+                </div>
+            </div>
+            <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                <div>
+                    <label class="qc-label">{{ 'File format'|trans }}</label>
+                    <div class="qc-seg">
+                        <label class="qc-seg-btn"><input type="radio" value="jsonl" x-model="form.format">JSON Lines</label>
+                        <label class="qc-seg-btn"><input type="radio" value="csv" x-model="form.format">CSV</label>
+                    </div>
+                    <div class="qc-hint">{{ 'Only this format is built. You can change it later; the feed address stays the same.'|trans }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qc-settings-list">
+            {% if feeds %}
+                <div class="qc-grid">
+                    <div class="qi-head">
+                        <div class="qc-set-title">{{ 'Start from an existing feed'|trans }}</div>
+                        <div class="qc-line" style="margin-top:4px">{{ 'Filters and mapping are copied once. After that the feeds are independent.'|trans }}</div>
+                    </div>
+                    <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                        <div class="qc-select-wrap">
+                            <select class="qc-field-base qc-select qc-focusable" x-model.number="form.copy_from" aria-label="{{ 'Start from an existing feed'|trans }}">
+                                <option value="0">{{ 'Start empty'|trans }}</option>
+                                {% for f in feeds %}<option value="{{ f.id }}">{{ f.label }}</option>{% endfor %}
+                            </select>
+                            {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="qc-grid">
+                <div class="qi-head"><div class="qc-set-title">{{ 'What happens'|trans }}</div></div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:auto 1fr"><span class="qc-step"><span class="qc-step-num">1</span></span><div class="qc-line">{{ 'The feed is saved as a draft. Its address does not work yet.'|trans }}</div></div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:auto 1fr"><span class="qc-step"><span class="qc-step-num">2</span></span><div class="qc-line">{{ 'You check the products and the mapping, then turn the feed on.'|trans }}</div></div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:auto 1fr"><span class="qc-step"><span class="qc-step-num">3</span></span><div class="qc-line">{{ 'You paste the feed address in ChatGPT Business Hub.'|trans }}</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qc-actions" style="margin-top:0">
+        {% if feed %}<a class="qc-btn qc-btn-text" href="{{ path('quince_aifeed_chatgpt', {'feed': feed.id}) }}">{{ 'Cancel'|trans }}</a>{% endif %}
+        <button type="button" class="qc-btn qc-btn-primary" @click="create()" :disabled="exists() || busy">
+            <span class="qc-spinner" x-show="busy" x-cloak></span> {{ 'Create draft feed'|trans }}
+        </button>
+    </div>
+</div>

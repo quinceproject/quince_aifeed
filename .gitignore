@@ -1,0 +1,6 @@
+/vendor/
+/config*.xml
+/node_modules/
+.env
+*.log
+/storage/

@@ -1,0 +1,92 @@
+# Trasy panelu Quince AI Feed.
+#
+# `_legacy_controller` wskazuje ukrytą zakładkę ekranu tego modułu: na niej wiszą
+# uprawnienia sprawdzane przez `#[AdminSecurity]`. Widoki: GET. Zapisy i akcje:
+# POST z tokenem CSRF (nagłówek `X-CSRF-Token` z `QAF.post`).
+
+quince_aifeed_overview:
+  path: quince/aifeed
+  methods: [GET]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\OverviewController::indexAction
+    _legacy_controller: 'AdminQuinceAiFeedOverview'
+    _legacy_link: 'AdminQuinceAiFeedOverview'
+
+quince_aifeed_chatgpt:
+  path: quince/aifeed/chatgpt
+  methods: [GET]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::indexAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+    _legacy_link: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_feed_create:
+  path: quince/aifeed/feed/create
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::createAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_feed_filters:
+  path: quince/aifeed/feed/filters
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::filtersAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_feed_mapping:
+  path: quince/aifeed/feed/mapping
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::mappingAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_feed_action:
+  path: quince/aifeed/feed/action
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::feedAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_build_start:
+  path: quince/aifeed/build/start
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::buildStartAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_build_step:
+  path: quince/aifeed/build/step
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::buildStepAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_products_action:
+  path: quince/aifeed/products/action
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::productsAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_download:
+  path: quince/aifeed/download
+  methods: [GET]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\ChatGptController::downloadAction
+    _legacy_controller: 'AdminQuinceAiFeedChatGpt'
+
+quince_aifeed_settings:
+  path: quince/aifeed/settings
+  methods: [GET]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\SettingsController::indexAction
+    _legacy_controller: 'AdminQuinceAiFeedSettings'
+    _legacy_link: 'AdminQuinceAiFeedSettings'
+
+quince_aifeed_settings_save:
+  path: quince/aifeed/settings/save
+  methods: [POST]
+  defaults:
+    _controller: Quince\AiFeed\Controller\Admin\SettingsController::saveAction
+    _legacy_controller: 'AdminQuinceAiFeedSettings'

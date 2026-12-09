@@ -1,0 +1,81 @@
+{#
+  Layout panelu Quince AI Feed: powłoka 1:1 z Quince Insight i z prototypu
+  (`docs/prototyp/quince_aifeed`).
+
+  Własna kopia, nie rozszerzenie cudzego layoutu: moduł ma działać w sklepie bez
+  `quince_engine` i bez Insight, a `{% extends %}` z cudzego katalogu wywraca się
+  przy jego braku na każdej podstronie naraz.
+
+  Ekran podrzędny dostarcza bloki:
+    quince_body     treść ekranu (`<div class="qc-screen">…`)
+    quince_scripts  dane i skrypt ekranu; ładują się PO panel.js i PRZED Alpine
+
+  Zmienne od `PanelController::renderPanel()`: nav, navKey, navTitle, qcVersion,
+  multistore, shopName.
+#}
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+
+{# Znacznik wersji przy każdym pliku: bez niego przeglądarka trzyma poprzedni arkusz. #}
+{% set qcVer = '?v=' ~ (app.debug ? 'now'|date('U') : qcVersion|default('0.1.0')) %}
+{% set qafAssets = '../modules/quince_aifeed/views/' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset(qafAssets ~ 'css/tokens/base.css') ~ qcVer }}">
+    <link rel="stylesheet" href="{{ asset(qafAssets ~ 'css/tokens/colors.css') ~ qcVer }}">
+    <link rel="stylesheet" href="{{ asset(qafAssets ~ 'css/tokens/typography.css') ~ qcVer }}">
+    <link rel="stylesheet" href="{{ asset(qafAssets ~ 'css/tokens/spacing.css') ~ qcVer }}">
+    <link rel="stylesheet" href="{{ asset(qafAssets ~ 'css/tokens/components.css') ~ qcVer }}">
+    <link rel="stylesheet" href="{{ asset(qafAssets ~ 'css/panel.css') ~ qcVer }}">
+    <link rel="stylesheet" href="{{ asset(qafAssets ~ 'css/aifeed.css') ~ qcVer }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset(qafAssets ~ 'js/panel.js') ~ qcVer }}" defer></script>
+    <script src="{{ asset(qafAssets ~ 'js/admin/aifeed.js') ~ qcVer }}" defer></script>
+    {% block quince_scripts %}{% endblock %}
+    <script src="{{ asset(qafAssets ~ 'js/alpine.min.js') ~ qcVer }}" defer></script>
+{% endblock %}
+
+{% block content %}
+{% set qafI18n = {
+    'network': 'No connection to the shop. Check your network and try again.'|trans,
+    'denied': 'You do not have permission to do this, or the page has expired. Reload the page and try again.'|trans,
+    'failed': 'Something went wrong. Reload the page and try again.'|trans,
+    'copied': 'Copied'|trans,
+    'copyFailed': 'Could not copy. Select the text and copy it manually.'|trans
+} %}
+<div class="qc-root" data-qaf-csrf="{{ csrf_token('quince_aifeed_panel') }}" data-qaf-i18n="{{ qafI18n|json_encode }}">
+    <div class="qc-shell">
+
+        {# Telefon: przycisk z nazwą bieżącej strony, po dotknięciu pełna lista. #}
+        <button type="button" class="qc-nav-mobile" aria-expanded="false" aria-controls="qc-sidenav">
+            <span class="qc-nav-label">{{ navTitle|default('Quince AI Feed')|trans }}</span>
+            <svg class="qc-nav-mobile-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none"
+                 stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+
+        <nav class="qc-sidenav" id="qc-sidenav" aria-label="Quince AI Feed">
+            {% if multistore|default(false) and shopName|default('') %}
+                <div class="qc-sidenav-section">{{ shopName }}</div>
+            {% endif %}
+
+            {% for item in nav|default([]) %}
+                <a href="{{ path(item.route) }}" class="qc-nav-item{{ navKey|default('') == item.key ? ' qc-active' : '' }}">
+                    {{ icons.icon(item.icon) }}
+                    <span class="qc-nav-label">{{ item.label|trans }}</span>
+                </a>
+            {% endfor %}
+        </nav>
+
+        <div class="qc-content">
+            {% block quince_body %}{% endblock %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

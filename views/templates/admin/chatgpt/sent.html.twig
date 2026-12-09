@@ -1,0 +1,147 @@
+{# Co trafia do feedu: 1:1 z prototypu (tab==='sent'), kontrolki jak w Quince Insight. #}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+<div class="qc-cols" x-data="QAFScreens.filters({{ {
+        feed: feed.id,
+        url: path('quince_aifeed_feed_filters'),
+        filters: filters,
+        count: count,
+        excludedNames: excludedNames,
+        i18n: {
+            only: 'Only %count% selected'|trans,
+            except: 'All except %count%'|trans,
+            categories: 'categories'|trans,
+            manufacturers: 'manufacturers'|trans,
+            stock: 'In stock only (min. %count%)'|trans,
+            excludedOne: '%count% excluded product'|trans,
+            excludedMany: '%count% excluded products'|trans
+        }
+     }|json_encode }})">
+    <div class="qc-settings-list">
+
+        {# kategorie #}
+        <div class="qc-grid" style="overflow:visible">
+            <button type="button" class="qc-fold-head" style="padding:16px 18px" @click="open = open==='cats' ? '' : 'cats'" :aria-expanded="open==='cats'">
+                <span>{{ 'Categories'|trans }} <span class="qc-line" x-text="f.categories.length ? '· ' + {{ '%count% selected'|trans|json_encode }}.replace('%count%', f.categories.length) : '· ' + {{ 'all'|trans|json_encode }}"></span></span>
+                {{ icons.icon('chevronDown', 14, 'qc-fold-mark') }}
+            </button>
+            <div x-show="open==='cats'" x-cloak>
+                <div style="padding:14px 18px 0">
+                    <div class="qc-seg">
+                        <label class="qc-seg-btn"><input type="radio" value="include" x-model="f.categories_mode" @change="changed()">{{ 'Only selected'|trans }}</label>
+                        <label class="qc-seg-btn"><input type="radio" value="exclude" x-model="f.categories_mode" @change="changed()">{{ 'All except selected'|trans }}</label>
+                    </div>
+                </div>
+                {% for c in categories %}
+                <div>
+                    <label class="qc-grid-row qi-row" style="grid-template-columns:1fr auto auto;cursor:pointer">
+                        <span class="qc-set-title">{{ c.name }}</span>
+                        <span class="qc-line">{{ (c.count == 1 ? '%count% product' : '%count% products')|trans({'%count%': c.count}) }}</span>
+                        <span class="qc-toggle"><input type="checkbox" value="{{ c.id }}" x-model.number="f.categories" @change="changed()"><span class="qc-toggle-track"></span></span>
+                    </label>
+                    {% for ch in c.children %}
+                        <label class="qc-grid-row qi-row" style="grid-template-columns:1fr auto auto;cursor:pointer;padding-left:42px">
+                            <span style="font-size:var(--text-sm)">{{ ch.name }}</span>
+                            <span class="qc-line">{{ (ch.count == 1 ? '%count% product' : '%count% products')|trans({'%count%': ch.count}) }}</span>
+                            <span class="qc-toggle"><input type="checkbox" value="{{ ch.id }}" x-model.number="f.categories" @change="changed()"><span class="qc-toggle-track"></span></span>
+                        </label>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# producenci #}
+        <div class="qc-grid" style="overflow:visible">
+            <button type="button" class="qc-fold-head" style="padding:16px 18px" @click="open = open==='brands' ? '' : 'brands'" :aria-expanded="open==='brands'">
+                <span>{{ 'Manufacturers'|trans }} <span class="qc-line" x-text="f.manufacturers.length ? '· ' + {{ '%count% selected'|trans|json_encode }}.replace('%count%', f.manufacturers.length) : '· ' + {{ 'all'|trans|json_encode }}"></span></span>
+                {{ icons.icon('chevronDown', 14, 'qc-fold-mark') }}
+            </button>
+            <div x-show="open==='brands'" x-cloak>
+                <div style="padding:14px 18px 0">
+                    <div class="qc-seg">
+                        <label class="qc-seg-btn"><input type="radio" value="include" x-model="f.manufacturers_mode" @change="changed()">{{ 'Only selected'|trans }}</label>
+                        <label class="qc-seg-btn"><input type="radio" value="exclude" x-model="f.manufacturers_mode" @change="changed()">{{ 'All except selected'|trans }}</label>
+                    </div>
+                </div>
+                {% for b in brands %}
+                    <label class="qc-grid-row qi-row" style="grid-template-columns:1fr auto auto;cursor:pointer">
+                        <span class="qc-set-title">{{ b.name }}</span>
+                        <span class="qc-line">{{ (b.count == 1 ? '%count% product' : '%count% products')|trans({'%count%': b.count}) }}</span>
+                        <span class="qc-toggle"><input type="checkbox" value="{{ b.id }}" x-model.number="f.manufacturers" @change="changed()"><span class="qc-toggle-track"></span></span>
+                    </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# stan i widoczność #}
+        <div class="qc-grid" style="overflow:visible">
+            <button type="button" class="qc-fold-head" style="padding:16px 18px" @click="open = open==='stock' ? '' : 'stock'" :aria-expanded="open==='stock'">
+                <span>{{ 'Stock and visibility'|trans }}</span>
+                {{ icons.icon('chevronDown', 14, 'qc-fold-mark') }}
+            </button>
+            <div x-show="open==='stock'" x-cloak>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr auto;border-top:0">
+                    <div>
+                        <div class="qc-set-title">{{ 'Skip out-of-stock products'|trans }}</div>
+                        <div class="qc-line" style="margin-top:4px">{{ 'When off, they go to the feed as out of stock or on backorder.'|trans }}</div>
+                        <div class="qc-hstack" style="gap:8px;margin-top:8px" x-show="f.skip_out_of_stock">
+                            <span class="qc-line">{{ 'Minimum stock'|trans }}</span>
+                            <input type="number" min="1" class="qc-field-base qc-field-sm qc-focusable" style="width:80px" x-model.number="f.min_stock" @input="changed()" aria-label="{{ 'Minimum stock'|trans }}">
+                        </div>
+                    </div>
+                    <label class="qc-toggle"><input type="checkbox" x-model="f.skip_out_of_stock" @change="changed()" aria-label="{{ 'Skip out-of-stock products'|trans }}"><span class="qc-toggle-track"></span></label>
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                    <div>
+                        <div class="qc-caption">{{ 'Visibility in the shop'|trans }}</div>
+                        <div class="qc-hstack" style="gap:20px">
+                            {% for v in [['both', 'Everywhere'], ['catalog', 'Catalog only'], ['search', 'Search only'], ['none', 'Nowhere']] %}
+                                <label class="qc-toggle"><input type="checkbox" value="{{ v[0] }}" x-model="f.visibility" @change="changed()"><span class="qc-toggle-track"></span><span class="qc-toggle-text">{{ v[1]|trans }}</span></label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# wykluczone produkty #}
+        <div class="qc-grid" style="overflow:visible">
+            <button type="button" class="qc-fold-head" style="padding:16px 18px" @click="open = open==='excl' ? '' : 'excl'" :aria-expanded="open==='excl'">
+                <span>{{ 'Excluded products'|trans }} <span class="qc-line" x-text="f.excluded_products.length ? '· ' + f.excluded_products.length : '· ' + {{ 'none'|trans|json_encode }}"></span></span>
+                {{ icons.icon('chevronDown', 14, 'qc-fold-mark') }}
+            </button>
+            <div x-show="open==='excl'" x-cloak style="padding:16px 18px">
+                <div class="qc-hstack" style="gap:8px;flex-wrap:nowrap;margin-bottom:14px">
+                    <input type="number" class="qc-field-base qc-focusable" placeholder="{{ 'Product ID'|trans }}" x-model="excludeId" @keydown.enter.prevent="addExcluded()" aria-label="{{ 'Product ID'|trans }}">
+                    <button type="button" class="qc-btn qc-btn-sm qc-btn-outline" @click="addExcluded()">{{ 'Exclude'|trans }}</button>
+                </div>
+                <div class="qc-pill-list">
+                    <template x-for="(id, i) in f.excluded_products" :key="id">
+                        <span class="qc-pill"><span x-text="'#' + id + (names[id] ? ' ' + names[id] : '')"></span><button type="button" class="qc-pill-remove" @click="f.excluded_products.splice(i, 1); changed()" aria-label="{{ 'Remove'|trans }}">{{ icons.icon('x', 10) }}</button></span>
+                    </template>
+                    <span class="qc-line" x-show="!f.excluded_products.length">{{ 'None. You can also exclude products from the Products tab.'|trans }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# prawa: licznik i zapis #}
+    <div class="qc-grid" style="position:sticky;top:calc(var(--qc-top-offset) + 20px);align-self:start">
+        <div class="qi-head">
+            <div class="qc-caption">{{ 'Products in this feed'|trans }}</div>
+            <div style="font-size:var(--text-xl);font-weight:var(--weight-extrabold)"><span x-text="count"></span> <span class="qc-line" style="font-size:var(--text-sm)">{{ 'of %total%'|trans({'%total%': totalProducts}) }}</span></div>
+        </div>
+        <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+            <div>
+                <div class="qc-caption">{{ 'Active filters'|trans }}</div>
+                <template x-for="line in active()" :key="line"><div style="font-size:var(--text-sm);padding:3px 0" x-text="line"></div></template>
+                <div class="qc-line" x-show="!active().length">{{ 'None. Every active product is included.'|trans }}</div>
+            </div>
+        </div>
+        <div class="qc-grid-row qi-row" style="grid-template-columns:1fr auto">
+            <span class="qc-line" x-text="saved ? {{ 'All changes saved'|trans|json_encode }} : {{ 'Unsaved changes'|trans|json_encode }}"></span>
+            <button type="button" class="qc-btn qc-btn-sm qc-btn-primary" :disabled="saved || busy" @click="save()">{{ 'Save'|trans }}</button>
+        </div>
+    </div>
+</div>

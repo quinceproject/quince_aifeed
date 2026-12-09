@@ -1,0 +1,98 @@
+{# Produkty: 1:1 z prototypu (tab==='products'); lista, filtr stanu i wyszukiwanie po stronie serwera. #}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+{% set cols = 'grid-template-columns:28px 60px 1fr 130px 110px 120px 1fr 24px' %}
+{% set labels = {ready: 'Ready', warning: 'Warning', rejected: 'Rejected', excluded: 'Excluded'} %}
+{% set classes = {ready: 'qc-badge-success', warning: 'qc-badge-warning', rejected: 'qc-badge-danger', excluded: ''} %}
+<div x-data="QAFScreens.products({{ {
+        feed: feed.id,
+        url: path('quince_aifeed_products_action'),
+        pageIds: rows|map(r => r.id_product)
+     }|json_encode }})">
+    <form class="qc-filters" method="get" action="{{ path('quince_aifeed_chatgpt') }}">
+        <input type="hidden" name="feed" value="{{ feed.id }}">
+        <input type="hidden" name="tab" value="products">
+        <input type="hidden" name="status" value="{{ status }}">
+        <input type="text" name="q" value="{{ q }}" class="qc-field-base qc-focusable" style="width:260px" placeholder="{{ 'Name, SKU, EAN…'|trans }}" aria-label="{{ 'Search'|trans }}">
+        <div class="qc-seg">
+            {% for s in ['all', 'ready', 'warning', 'rejected', 'excluded'] %}
+                <a class="qc-seg-btn{{ s == status ? ' is-active' }}" href="{{ path('quince_aifeed_chatgpt', {'feed': feed.id, 'tab': 'products', 'status': s, 'q': q}) }}">{{ (s == 'all' ? 'All' : labels[s])|trans }}</a>
+            {% endfor %}
+        </div>
+    </form>
+
+    {% if not feed.builtAt and status != 'excluded' %}
+        <div class="qc-grid">
+            <div class="qc-empty">
+                {{ icons.icon('box', 28, 'qc-empty-icon') }}
+                <div class="qc-empty-text">{{ 'Products are checked while the file is built. Build the feed on the Overview tab.'|trans }}</div>
+                <a class="qc-btn qc-btn-outline" href="{{ path('quince_aifeed_chatgpt', {'feed': feed.id}) }}">{{ 'Go to Overview'|trans }}</a>
+            </div>
+        </div>
+    {% else %}
+    <div class="qc-grid">
+        <div class="qc-bulk-bar" x-show="count()" x-cloak>
+            <span x-text="{{ '%count% selected'|trans|json_encode }}.replace('%count%', count())"></span>
+            <button type="button" class="qc-btn qc-btn-sm qc-btn-outline" @click="run('exclude')" :disabled="busy">{{ 'Exclude from feed'|trans }}</button>
+            <button type="button" class="qc-btn qc-btn-sm qc-btn-outline" @click="run('include')" :disabled="busy">{{ 'Back to feed'|trans }}</button>
+            <button type="button" class="qc-btn qc-btn-sm qc-btn-text" @click="selected = {}">{{ 'Cancel'|trans }}</button>
+        </div>
+        <div class="qc-grid-head" style="{{ cols }};padding:10px 18px">
+            <div>{% if rows %}<input type="checkbox" class="qc-checkbox" aria-label="{{ 'Select all products on this page'|trans }}" :checked="pageAll()" @change="setPage($event.target.checked)">{% endif %}</div>
+            <div>{{ 'ID'|trans }}</div><div>{{ 'Product'|trans }}</div><div>{{ 'SKU'|trans }}</div><div>{{ 'Availability'|trans }}</div><div>{{ 'Check'|trans }}</div><div>{{ 'Issue'|trans }}</div><div></div>
+        </div>
+        {% for p in rows %}
+            {% set key = p.id_product ~ '-' ~ p.id_product_attribute %}
+            <div>
+                <div class="qc-grid-row qi-row" style="{{ cols }};cursor:pointer" @click="expanded = expanded === {{ key|json_encode }} ? null : {{ key|json_encode }}">
+                    <span @click.stop><input type="checkbox" class="qc-checkbox" aria-label="{{ 'Select %name%'|trans({'%name%': p.name}) }}" x-model="selected[{{ p.id_product }}]"></span>
+                    <span class="qc-line">{{ p.id_product }}</span>
+                    <div>
+                        <div style="font-size:var(--text-sm);font-weight:var(--weight-semibold)">{{ p.name }}</div>
+                        {% if p.brand or p.price %}<div class="qc-sub" style="margin-top:4px">{{ p.brand ?: 'No brand'|trans }}{{ p.price ? ' · ' ~ p.price }}</div>{% endif %}
+                    </div>
+                    <span class="qc-mono">{{ p.reference }}</span>
+                    <span class="qc-mono" style="font-size:var(--text-xs)">{{ p.availability }}</span>
+                    <div><span class="qc-badge {{ classes[p.state] }}">{{ labels[p.state]|trans }}</span></div>
+                    <span class="qc-line">{% for i in p.issues %}{{ i|trans }}{{ not loop.last ? ', ' }}{% else %}—{% endfor %}</span>
+                    <span class="qc-rowchevron" :style="{transform: expanded === {{ key|json_encode }} ? 'rotate(180deg)' : 'none', color: 'var(--fg-3)'}">{{ icons.icon('chevronDown', 14) }}</span>
+                </div>
+                <template x-if="expanded === {{ key|json_encode }}">
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr 1fr;align-items:start;background:var(--surface-sunken)">
+                    <div>
+                        <div class="qc-set-title" style="margin-bottom:10px">{{ 'Data for ChatGPT'|trans }}</div>
+                        {% for field, value in p.data %}
+                            <div class="qc-hstack" style="gap:12px;flex-wrap:nowrap;padding:4px 0">
+                                <span class="qc-caption" style="width:170px;margin:0;flex:none">{{ field }}</span>
+                                <span class="qc-mono" style="font-size:var(--text-xs);min-width:0;overflow-wrap:anywhere">{{ value is iterable ? value|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES')) : (value is same as(true) ? 'true' : (value is same as(false) ? 'false' : (field == 'description' and value|length > 300 ? value|slice(0, 300) ~ '…' : value))) }}</span>
+                            </div>
+                        {% else %}
+                            <div class="qc-line">{{ 'Not in the feed.'|trans }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="qc-settings-list" style="gap:12px">
+                        <div class="qc-set-title">{{ 'Issues'|trans }}</div>
+                        {% if p.issues %}
+                            <div class="qc-alert {{ p.state == 'rejected' ? 'qc-alert-danger' : 'qc-alert-warning' }}">
+                                {{ icons.icon(p.state == 'rejected' ? 'alertCircle' : 'alertTriangle', 18, 'qc-alert-icon') }}
+                                <div>{{ p.issues|map(i => i|trans)|join(', ') }}. {{ p.state == 'rejected' ? 'The product does not go to ChatGPT until this is fixed.'|trans : 'The product goes to ChatGPT, but it may show less often.'|trans }}</div>
+                            </div>
+                        {% else %}
+                            <div class="qc-line">{{ 'None.'|trans }}</div>
+                        {% endif %}
+                        <div class="qc-hstack" style="gap:8px">
+                            <a class="qc-btn qc-btn-sm qc-btn-outline" href="{{ path('admin_products_edit', {'productId': p.id_product}) }}" target="_blank" rel="noopener">{{ 'Edit product'|trans }}</a>
+                        </div>
+                    </div>
+                </div>
+                </template>
+            </div>
+        {% else %}
+            <div class="qc-empty"><div class="qc-empty-text">{{ 'No products match these filters.'|trans }}</div></div>
+        {% endfor %}
+    </div>
+    {% include '@Modules/quince_aifeed/views/templates/admin/_partials/pagination.html.twig' with {
+        pagination: pagination, params: {'feed': feed.id, 'tab': 'products', 'status': status, 'q': q}
+    } only %}
+    {% endif %}
+</div>

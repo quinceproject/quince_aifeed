@@ -1,0 +1,30 @@
+{# Stronicowanie listy produktów: numery z wielokropkiem, jak w Quince Insight (`qc-pagination`). #}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+{% if pagination.pages > 1 %}
+    {% set cur = pagination.page %}
+    <div class="qc-listfoot">
+        <div class="qc-pagination">
+            {% if cur > 1 %}
+                <a class="qc-page-btn" href="{{ path('quince_aifeed_chatgpt', params|merge({'page': cur - 1})) }}" aria-label="{{ 'Previous page'|trans }}">‹</a>
+            {% else %}
+                <button type="button" class="qc-page-btn" disabled>‹</button>
+            {% endif %}
+            {% set gap = false %}
+            {% for n in 1..pagination.pages %}
+                {% if n == 1 or n == pagination.pages or (n - cur)|abs <= 1 %}
+                    {% set gap = false %}
+                    <a class="qc-page-btn{{ n == cur ? ' qc-active' }}" href="{{ path('quince_aifeed_chatgpt', params|merge({'page': n})) }}">{{ n }}</a>
+                {% elseif not gap %}
+                    {% set gap = true %}
+                    <button type="button" class="qc-page-btn" disabled>…</button>
+                {% endif %}
+            {% endfor %}
+            {% if cur < pagination.pages %}
+                <a class="qc-page-btn" href="{{ path('quince_aifeed_chatgpt', params|merge({'page': cur + 1})) }}" aria-label="{{ 'Next page'|trans }}">›</a>
+            {% else %}
+                <button type="button" class="qc-page-btn" disabled>›</button>
+            {% endif %}
+        </div>
+        <span class="qc-line">{{ '%from%–%to% of %total%'|trans({'%from%': (cur - 1) * pagination.per + 1, '%to%': min(cur * pagination.per, pagination.total), '%total%': pagination.total}) }}</span>
+    </div>
+{% endif %}

@@ -1,0 +1,149 @@
+{# Mapowanie: 1:1 z prototypu (tab==='mapping'). #}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+<div class="qc-settings-list" x-data="QAFScreens.mapping({{ {
+        feed: feed.id,
+        url: path('quince_aifeed_feed_mapping'),
+        mapping: mapping,
+        defaultImage: imageTypes[0].name|default('')
+     }|json_encode }})">
+    <div class="qc-cols">
+        <div class="qc-settings-list">
+            <div class="qc-grid">
+                <div class="qi-head">
+                    <div class="qc-set-title">{{ 'Texts'|trans }}</div>
+                    <div class="qc-line" style="margin-top:4px">{{ 'ChatGPT shows up to 150 characters of the title. Longer titles are shortened.'|trans }}</div>
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                    <div class="qc-fieldgrid">
+                        <div class="qc-span">
+                            <label class="qc-label" for="qaf-title">{{ 'Title'|trans }}</label>
+                            <input id="qaf-title" type="text" class="qc-field-base qc-focusable qc-mono" x-model="m.title">
+                            <div class="qc-hint">{{ 'Variables: {name}, {brand}, {reference}, {attributes}'|trans }}</div>
+                        </div>
+                        <div class="qc-span">
+                            <label class="qc-label" for="qaf-desc">{{ 'Description from'|trans }}</label>
+                            <div class="qc-select-wrap">
+                                <select id="qaf-desc" class="qc-field-base qc-select qc-focusable" x-model="m.description">
+                                    <option value="description_short">{{ 'Short description'|trans }}</option>
+                                    <option value="description">{{ 'Full description'|trans }}</option>
+                                    <option value="both">{{ 'Both, combined'|trans }}</option>
+                                </select>
+                                {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                            </div>
+                            <div class="qc-hint">{{ 'Sent as plain text, up to 5,000 characters.'|trans }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qc-grid">
+                <div class="qi-head">
+                    <div class="qc-set-title">{{ 'Identifiers'|trans }}</div>
+                    <div class="qc-line" style="margin-top:4px">{{ 'Brand is required. Without it the product does not go to ChatGPT.'|trans }}</div>
+                </div>
+                {% for row in [
+                    {k: 'id_source', label: 'Item ID', opts: [['id', 'Product ID'], ['reference', 'Reference']]},
+                    {k: 'gtin', label: 'GTIN', opts: [['ean13', 'EAN-13'], ['upc', 'UPC'], ['isbn', 'ISBN'], ['none', 'Do not send']]},
+                    {k: 'mpn', label: 'MPN', opts: [['mpn', 'MPN field'], ['reference', 'Reference'], ['supplier_reference', 'Supplier reference'], ['none', 'Do not send']]},
+                    {k: 'brand', label: 'Brand', opts: [['manufacturer', 'Manufacturer'], ['shop', 'Shop name']]}
+                ] %}
+                    <div class="qc-grid-row qi-row" style="grid-template-columns:140px 1fr">
+                        <label class="qc-set-title" for="qaf-{{ row.k }}">{{ row.label|trans }}</label>
+                        <div class="qc-select-wrap">
+                            <select id="qaf-{{ row.k }}" class="qc-field-base qc-select qc-focusable" x-model="m.{{ row.k }}">
+                                {% for o in row.opts %}<option value="{{ o[0] }}">{{ o[1]|trans }}</option>{% endfor %}
+                            </select>
+                            {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="qc-grid">
+                <div class="qi-head">
+                    <div class="qc-set-title">{{ 'Images and variants'|trans }}</div>
+                    <div class="qc-line" style="margin-top:4px">{{ 'ChatGPT accepts JPEG and PNG images.'|trans }}</div>
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:140px 1fr">
+                    <label class="qc-set-title" for="qaf-img">{{ 'Image size'|trans }}</label>
+                    <div class="qc-select-wrap">
+                        <select id="qaf-img" class="qc-field-base qc-select qc-focusable" x-model="m.image_type">
+                            {% for t in imageTypes %}<option value="{{ t.name }}">{{ t.label }}</option>{% endfor %}
+                        </select>
+                        {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                    </div>
+                </div>
+                <label class="qc-grid-row qi-row" style="grid-template-columns:1fr auto;cursor:pointer">
+                    <div class="qc-set-title">{{ 'Send additional images'|trans }}</div>
+                    <span class="qc-toggle"><input type="checkbox" x-model="m.extra_images"><span class="qc-toggle-track"></span></span>
+                </label>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                    <div>
+                        <label class="qc-label">{{ 'Products with combinations'|trans }}</label>
+                        <div class="qc-seg">
+                            <label class="qc-seg-btn"><input type="radio" value="combinations" x-model="m.variants">{{ 'Each combination separately'|trans }}</label>
+                            <label class="qc-seg-btn"><input type="radio" value="product" x-model="m.variants">{{ 'One item per product'|trans }}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qc-settings-list">
+            <div class="qc-grid">
+                <div class="qi-head"><div class="qc-set-title">{{ 'Prices'|trans }}</div></div>
+                <label class="qc-grid-row qi-row" style="grid-template-columns:1fr auto;cursor:pointer">
+                    <div class="qc-set-title">{{ 'Prices include tax'|trans }}</div>
+                    <span class="qc-toggle"><input type="checkbox" x-model="m.tax"><span class="qc-toggle-track"></span></span>
+                </label>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                    <div class="qc-line">{{ 'The price after a catalog discount goes as the sale price. When a discount starts or ends, the feed is rebuilt on the next cron run.'|trans }}</div>
+                </div>
+            </div>
+
+            <div class="qc-grid">
+                <div class="qi-head">
+                    <div class="qc-set-title">{{ 'Shipping'|trans }}</div>
+                    <div class="qc-line" style="margin-top:4px">{{ 'Without a shipping cost ChatGPT shows it as unknown, not free.'|trans }}</div>
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                    <div class="qc-seg">
+                        <label class="qc-seg-btn"><input type="radio" value="carriers" x-model="m.shipping">{{ 'From carriers'|trans }}</label>
+                        <label class="qc-seg-btn"><input type="radio" value="none" x-model="m.shipping">{{ 'Do not send'|trans }}</label>
+                    </div>
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr" x-show="m.shipping==='carriers'">
+                    <div class="qc-line">{{ 'The cost is calculated like in the cart: the cheapest carrier that delivers the product to the feed country, with its price for the product\'s weight or price, handling fee and tax. Products without a calculated cost get a warning.'|trans }}</div>
+                </div>
+            </div>
+
+            <div class="qc-grid">
+                <div class="qi-head"><div class="qc-set-title">{{ 'Returns and shop pages'|trans }}</div></div>
+                <label class="qc-grid-row qi-row" style="grid-template-columns:1fr auto;cursor:pointer">
+                    <div class="qc-set-title">{{ 'The shop accepts returns'|trans }}</div>
+                    <span class="qc-toggle"><input type="checkbox" x-model="m.returns"><span class="qc-toggle-track"></span></span>
+                </label>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:140px 1fr" x-show="m.returns">
+                    <label class="qc-set-title" for="qaf-days">{{ 'Days to return'|trans }}</label>
+                    <input id="qaf-days" type="number" min="1" class="qc-field-base qc-focusable" style="width:120px" x-model.number="m.return_days">
+                </div>
+                {% for row in [['return_page', 'Return policy'], ['privacy_page', 'Privacy policy'], ['tos_page', 'Terms']] %}
+                    <div class="qc-grid-row qi-row" style="grid-template-columns:140px 1fr">
+                        <label class="qc-set-title" for="qaf-{{ row[0] }}">{{ row[1]|trans }}</label>
+                        <div class="qc-select-wrap">
+                            <select id="qaf-{{ row[0] }}" class="qc-field-base qc-select qc-focusable" x-model.number="m.{{ row[0] }}">
+                                <option value="0">{{ 'Do not send'|trans }}</option>
+                                {% for p in cmsPages %}<option value="{{ p.id }}">{{ 'CMS page: %name%'|trans({'%name%': p.name}) }}</option>{% endfor %}
+                            </select>
+                            {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="qc-actions" style="margin-top:0">
+        <button type="button" class="qc-btn qc-btn-primary" :disabled="busy" @click="save()">{{ 'Save'|trans }}</button>
+    </div>
+</div>

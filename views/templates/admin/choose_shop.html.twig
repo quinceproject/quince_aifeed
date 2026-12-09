@@ -1,0 +1,20 @@
+{# Kontekst „wszystkie sklepy” albo grupa: feed należy do jednego sklepu. #}
+{% extends '@Modules/quince_aifeed/views/templates/admin/layout.html.twig' %}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+
+{% block quince_body %}
+<div class="qc-screen">
+    <div class="qc-head">
+        <div>
+            <div class="qc-head-title">{{ navTitle|default('Quince AI Feed')|trans }}</div>
+        </div>
+    </div>
+    <div class="qc-grid">
+        <div class="qc-empty">
+            {{ icons.icon('layout', 28, 'qc-empty-icon') }}
+            <div class="qc-empty-text">{{ 'Choose a shop to see this screen. Use the shop selector at the top of PrestaShop: every shop has its own feeds.'|trans }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

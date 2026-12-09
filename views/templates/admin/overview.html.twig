@@ -1,0 +1,82 @@
+{# Przegląd: 1:1 z prototypu (page==='overview'). #}
+{% extends '@Modules/quince_aifeed/views/templates/admin/layout.html.twig' %}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+
+{% block quince_body %}
+<div class="qc-screen">
+    <div class="qc-head" style="margin-bottom:24px">
+        <div>
+            <div class="qc-head-title">{{ 'Overview'|trans }}</div>
+            <div class="qc-head-desc">{{ 'Your product feeds for AI shopping assistants and what needs your attention.'|trans }}</div>
+        </div>
+    </div>
+
+    <div class="qc-settings-list">
+        {% if failure %}
+            <div class="qc-alert qc-alert-warning">
+                {{ icons.icon('alertTriangle', 18, 'qc-alert-icon') }}
+                <div style="flex:1">
+                    {{ 'The last build at %date% stopped: %reason% ChatGPT kept reading the previous file.'|trans({'%date%': failure.date_add|date('d.m.Y H:i'), '%reason%': failure.message|trans}) }}
+                    <a class="qc-linkbtn" href="{{ path('quince_aifeed_settings') }}">{{ 'See the log'|trans }}</a>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if feeds %}
+            <div class="qc-grid">
+                <div class="qc-grid-head" style="grid-template-columns:120px 1fr 120px 110px 160px 24px;padding:10px 18px">
+                    <div>{{ 'Assistant'|trans }}</div><div>{{ 'Feed'|trans }}</div><div>{{ 'Products'|trans }}</div><div>{{ 'State'|trans }}</div><div>{{ 'Generated'|trans }}</div><div></div>
+                </div>
+                {% for f in feeds %}
+                    <a href="{{ path('quince_aifeed_chatgpt', {'feed': f.id}) }}" class="qc-grid-row qi-row" style="grid-template-columns:120px 1fr 120px 110px 160px 24px">
+                        <span class="qc-hstack" style="gap:8px">{{ icons.icon('chatDots', 16) }}<span class="qc-set-title">ChatGPT</span></span>
+                        <span style="font-size:var(--text-sm)">{{ f.label }}</span>
+                        <span class="qc-line">{{ f.state == 'draft' ? '—' : '%count% in feed'|trans({'%count%': f.inFeed}) }}</span>
+                        <span>{% include '@Modules/quince_aifeed/views/templates/admin/_partials/state_badge.html.twig' with {state: f.state} only %}</span>
+                        <span class="qc-line">{{ f.builtAt ? f.builtAt|date('d.m.Y H:i') : 'Never'|trans }}</span>
+                        <span style="color:var(--fg-3)">{{ icons.icon('chevronRight', 14) }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="qc-grid">
+                <div class="qc-empty">
+                    {{ icons.icon('chatDots', 28, 'qc-empty-icon') }}
+                    <div class="qc-empty-text">{{ 'No feeds yet. Add the first one to show your products in ChatGPT.'|trans }}</div>
+                    <a class="qc-btn qc-btn-primary" href="{{ path('quince_aifeed_chatgpt', {'tab': 'new'}) }}">{{ icons.icon('plus', 14) }} {{ 'Add feed'|trans }}</a>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="qc-cols">
+            <div class="qc-grid">
+                <div class="qi-head"><div class="qc-set-title">{{ 'Most common issues'|trans }}</div></div>
+                {% for issue in issues %}
+                    <div class="qc-grid-row qi-row" style="grid-template-columns:auto 1fr auto">
+                        <span class="qc-badge {{ issue.state == 'rejected' ? 'qc-badge-danger' : 'qc-badge-warning' }}">{{ issue.state == 'rejected' ? 'Rejected'|trans : 'Warning'|trans }}</span>
+                        <div style="font-size:var(--text-sm)">{{ issue.text|trans }}</div>
+                        <span class="qc-line">{{ (issue.count == 1 ? '%count% product' : '%count% products')|trans({'%count%': issue.count}) }}</span>
+                    </div>
+                {% else %}
+                    <div class="qc-grid-row qi-row" style="grid-template-columns:1fr"><div class="qc-line">{{ 'None. Issues appear here after the first build.'|trans }}</div></div>
+                {% endfor %}
+            </div>
+            <div class="qc-grid">
+                <div class="qi-head"><div class="qc-set-title">{{ 'Schedule'|trans }}</div></div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr auto">
+                    <div style="font-size:var(--text-sm)">{{ 'Cron'|trans }}</div>
+                    {% if cronRuns %}
+                        <span class="qc-badge qc-badge-success">{{ 'Runs'|trans }}</span>
+                    {% else %}
+                        <a class="qc-badge qc-badge-warning" href="{{ path('quince_aifeed_settings') }}">{{ 'Not set up'|trans }}</a>
+                    {% endif %}
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr auto"><div style="font-size:var(--text-sm)">{{ 'Last run'|trans }}</div><span class="qc-line">{{ lastRun ? lastRun|date('d.m.Y H:i') : '—' }}</span></div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr auto"><div style="font-size:var(--text-sm)">{{ 'Next run'|trans }}</div><span class="qc-line">{{ nextRun ? nextRun|date('d.m.Y H:i') : '—' }}</span></div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr auto"><div style="font-size:var(--text-sm)">{{ 'Last fetched by OpenAI'|trans }}</div><span class="qc-line">{{ fetchedAt ? fetchedAt|date('d.m.Y H:i') : '—' }}</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

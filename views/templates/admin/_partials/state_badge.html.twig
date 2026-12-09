@@ -1,0 +1,9 @@
+{# Stan feedu jako plakietka: aktywny / szkic / wstrzymany. #}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+{% if state == 'active' %}
+    <span class="qc-badge qc-badge-success">{{ 'Active'|trans }}</span>
+{% elseif state == 'paused' %}
+    <span class="qc-badge">{{ 'Paused'|trans }}</span>
+{% else %}
+    <span class="qc-badge qc-badge-warning">{{ 'Draft'|trans }}</span>
+{% endif %}

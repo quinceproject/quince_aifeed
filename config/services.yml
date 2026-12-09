@@ -1,0 +1,25 @@
+# Usługi modułu w kontenerze Symfony panelu.
+#
+# Tylko kontrolery: logika modułu (`Feed`, `Catalog`, `Agent`, `Export`, `Storage`)
+# składa się sama przez `new`, bo działa też poza panelem (cron, wydawanie pliku),
+# gdzie kontenera Symfony nie ma.
+
+services:
+  _defaults:
+    public: true
+
+    # Te trzy linie są obowiązkowe w każdym module Quince. PrestaShop wykrywa
+    # kontrolery modułów wyrażeniem regularnym po treści pliku i nie rozpoznaje
+    # tych, które dziedziczą po własnej klasie pośredniej (`PanelController`).
+    autoconfigure: true
+    autowire: true
+    tags: ['controller.service_arguments']
+
+  Quince\AiFeed\Controller\Admin\OverviewController:
+    class: Quince\AiFeed\Controller\Admin\OverviewController
+
+  Quince\AiFeed\Controller\Admin\ChatGptController:
+    class: Quince\AiFeed\Controller\Admin\ChatGptController
+
+  Quince\AiFeed\Controller\Admin\SettingsController:
+    class: Quince\AiFeed\Controller\Admin\SettingsController

@@ -1,0 +1,94 @@
+{# Ustawienia: 1:1 z prototypu (page==='settings'). #}
+{% extends '@Modules/quince_aifeed/views/templates/admin/layout.html.twig' %}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+
+{% set events = {
+    build_cron: 'Built by cron',
+    build_panel: 'Built from the panel',
+    build_failed: 'Build stopped',
+    fetched: 'Fetched by OpenAI'
+} %}
+
+{% block quince_body %}
+<div class="qc-screen" x-data="QAFScreens.settings({{ {
+        url: path('quince_aifeed_settings_save'),
+        sellerName: sellerName,
+        interval: interval,
+        cronUrl: cronUrl
+     }|json_encode }})">
+    <div class="qc-head" style="margin-bottom:24px">
+        <div>
+            <div class="qc-head-title">{{ 'Settings'|trans }}</div>
+            <div class="qc-head-desc">{{ 'Seller details, schedule and the log of every build.'|trans }}</div>
+        </div>
+    </div>
+
+    <div class="qc-settings-list">
+        <div class="qc-cols">
+            <div class="qc-grid">
+                <div class="qi-head"><div class="qc-set-title">{{ 'Seller'|trans }}</div></div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                    <div>
+                        <label class="qc-label" for="qaf-seller">{{ 'Seller name'|trans }}</label>
+                        <input id="qaf-seller" type="text" class="qc-field-base qc-focusable" maxlength="120" x-model="sellerName">
+                        <div class="qc-hint">{{ 'Shown in ChatGPT next to every product. Taken from the shop name.'|trans }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qc-grid">
+                <div class="qi-head">
+                    <div class="qc-set-title">{{ 'Schedule'|trans }}</div>
+                    <div class="qc-line" style="margin-top:4px">{{ 'The cron rebuilds active feeds when products have changed.'|trans }}</div>
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:140px 1fr">
+                    <label class="qc-set-title" for="qaf-every">{{ 'Rebuild every'|trans }}</label>
+                    <div class="qc-select-wrap" style="width:180px">
+                        <select id="qaf-every" class="qc-field-base qc-select qc-focusable" x-model.number="interval">
+                            {% for h in intervals %}<option value="{{ h }}">{{ (h == 1 ? '%count% hour' : '%count% hours')|trans({'%count%': h}) }}</option>{% endfor %}
+                        </select>
+                        {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                    </div>
+                </div>
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr">
+                    <div style="min-width:0">
+                        <div class="qc-hstack" style="gap:8px">
+                            <span class="qc-set-title">{{ 'Cron job'|trans }}</span>
+                            <span class="qc-badge qc-badge-accent" x-text="interval === 1 ? {{ 'Recommended: every hour'|trans|json_encode }} : {{ 'Recommended: every %count% hours'|trans|json_encode }}.replace('%count%', interval)"></span>
+                        </div>
+                        <div class="qc-hstack" style="gap:8px;flex-wrap:nowrap;margin-top:8px">
+                            <pre class="qc-pre qc-mono" style="flex:1;min-width:0;overflow-x:auto" x-text="line()"></pre>
+                            <button type="button" class="qc-btn qc-btn-sm qc-btn-outline" @click="QAF.copy(line())">{{ 'Copy'|trans }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qc-grid">
+            <div class="qi-head"><div class="qc-set-title">{{ 'Log'|trans }}</div></div>
+            <div class="qc-grid-head" style="grid-template-columns:150px 200px 170px 1fr;padding:10px 18px">
+                <div>{{ 'When'|trans }}</div><div>{{ 'Feed'|trans }}</div><div>{{ 'Event'|trans }}</div><div>{{ 'Result'|trans }}</div>
+            </div>
+            {% for l in log %}
+                <div class="qc-grid-row qi-row" style="grid-template-columns:150px 200px 170px 1fr">
+                    <span class="qc-line">{{ l.date_add|date('d.m.Y H:i') }}</span>
+                    <span style="font-size:var(--text-sm)">{{ feedLabels[l.id_feed]|default('—') }}</span>
+                    <span style="font-size:var(--text-sm)">{{ (events[l.event]|default(l.event))|trans }}</span>
+                    <span class="qc-hstack" style="gap:8px;flex-wrap:nowrap">
+                        <span class="qc-badge {{ l.ok ? 'qc-badge-success' : 'qc-badge-danger' }}">{{ l.ok ? 'OK'|trans : 'Error'|trans }}</span>
+                        <span class="qc-line">{{ l.text }}</span>
+                    </span>
+                </div>
+            {% else %}
+                <div class="qc-grid-row qi-row" style="grid-template-columns:1fr"><div class="qc-line">{{ 'Nothing yet. Builds and fetches by OpenAI appear here.'|trans }}</div></div>
+            {% endfor %}
+        </div>
+
+        <div class="qc-actions" style="margin-top:0">
+            <button type="button" class="qc-btn qc-btn-primary" :disabled="busy" @click="save()">{{ 'Save'|trans }}</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+/* ===================================================================
+   Quince AI Feed: reguły własne panelu (prefiks `qi-`, jak w Quince Insight).
+
+   `panel.css` i `tokens/*` to kopie z Quince Insight (te same co w Quince CMP)
+   i są nietykalne. Tutaj stoją reguły, których tam nie ma, przeniesione bez
+   zmian z `quince_insight/views/css/insight.css`: odstępy wierszy kart
+   i zachowanie na telefonie.
+   =================================================================== */
+
+/* Dłuższe polskie nazwy pozycji paska bocznego nie nachodzą na sąsiednie. */
+.qc-shell > .qc-sidenav .qc-nav-item {
+    height: auto;
+    min-height: 36px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.qc-shell > .qc-sidenav .qc-nav-label {
+    line-height: 1.3;
+    min-width: 0;
+}
+
+/* Wiersz listy i nagłówek karty z odstępem kart ustawień Quince.
+   `.qc-grid-row` z panel.css ma 10px 12px: w kartach za ciasno. */
+.qc-grid-row.qi-row {
+    padding: 16px 18px;
+    gap: 14px;
+}
+
+.qi-head {
+    padding: 16px 18px;
+}
+
+/* Przełącznik w wierszu, który sam jest etykietą: bez drugiego <label>. */
+.qi-row:is(label) .qc-toggle {
+    pointer-events: none;
+}
+
+/* ---------- telefon ---------------------------------------------- */
+
+@media (max-width: 767px) {
+    /* Treść wiersza nie rozpycha kolumny (adresy, długie nazwy). */
+    .qi-row > * {
+        min-width: 0;
+    }
+
+    /* Nagłówek ekranu: akcje schodzą pod tytuł zamiast wychodzić za ekran. */
+    .qc-root .qc-head {
+        flex-wrap: wrap;
+    }
+
+    .qc-root .qc-head .qc-hstack {
+        flex-wrap: wrap !important;
+    }
+
+    /* Zakładki w jednym rzędzie, przewijane w bok. */
+    .qc-root .qc-tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+
+    .qc-root .qc-tab {
+        white-space: nowrap;
+    }
+
+    .qc-root .qc-seg,
+    .qc-root .qc-set-row {
+        flex-wrap: wrap;
+    }
+
+    /* Rzędy liczb: 4-6 kolumn -> 2. */
+    .qi-row[style*="repeat(4"],
+    .qi-row[style*="repeat(5"],
+    .qi-row[style*="repeat(6"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        row-gap: 18px;
+    }
+
+    /* Tabele przewijane w bok wewnątrz karty, strona stoi. */
+    .qc-grid:has(.qc-grid-head) {
+        overflow-x: auto;
+    }
+
+    .qc-grid:has(.qc-grid-head) .qc-grid-head,
+    .qc-grid:has(.qc-grid-head) .qc-grid-row {
+        min-width: 760px;
+    }
+
+    .qc-root .qc-cols > * {
+        min-width: 0;
+    }
+
+    .qc-root .qc-filters > *,
+    .qc-root .qc-filters input {
+        max-width: 100%;
+    }
+
+    .qc-root .qc-listfoot {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

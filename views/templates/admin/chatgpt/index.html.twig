@@ -1,0 +1,39 @@
+{# Ekran ChatGPT: 1:1 z prototypu (page==='chatgpt'). Zakładki to osobne adresy (`?tab=`). #}
+{% extends '@Modules/quince_aifeed/views/templates/admin/layout.html.twig' %}
+{% import '@Modules/quince_aifeed/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% trans_default_domain 'Modules.Quinceaifeed.Admin' %}
+
+{% block quince_body %}
+<div class="qc-screen">
+    <div class="qc-head" style="margin-bottom:20px">
+        <div>
+            <div class="qc-head-title">ChatGPT</div>
+            <div class="qc-head-desc">{{ 'Your products in ChatGPT shopping: what goes to the feed and how ChatGPT gets it.'|trans }}</div>
+        </div>
+        {% if tab != 'new' and feed %}
+            <div class="qc-hstack" style="gap:8px;align-self:flex-start;flex-wrap:nowrap">
+                <div class="qc-select-wrap" style="width:260px">
+                    <select class="qc-field-base qc-select qc-focusable" style="width:100%"
+                            onchange="window.location.href = this.value" aria-label="{{ 'Feed'|trans }}">
+                        {% for f in feeds %}
+                            <option value="{{ path('quince_aifeed_chatgpt', {'feed': f.id, 'tab': tab}) }}"{{ f.id == feed.id ? ' selected' }}>{{ f.label }}{{ f.state == 'draft' ? ' · ' ~ 'draft'|trans }}</option>
+                        {% endfor %}
+                    </select>
+                    {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                </div>
+                <a class="qc-btn qc-btn-outline" href="{{ path('quince_aifeed_chatgpt', {'tab': 'new'}) }}">{{ icons.icon('plus', 14) }} {{ 'Add feed'|trans }}</a>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if tab != 'new' and feed %}
+        <div class="qc-tabs">
+            {% for t in [{key: 'overview', label: 'Overview'}, {key: 'sent', label: 'What goes to the feed'}, {key: 'mapping', label: 'Mapping'}, {key: 'products', label: 'Products'}] %}
+                <a href="{{ path('quince_aifeed_chatgpt', {'feed': feed.id, 'tab': t.key}) }}" class="qc-tab{{ tab == t.key ? ' is-active' }}">{{ t.label|trans }}</a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% include '@Modules/quince_aifeed/views/templates/admin/chatgpt/' ~ tab ~ '.html.twig' %}
+</div>
+{% endblock %}
