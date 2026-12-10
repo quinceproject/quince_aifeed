@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="ModulesQuinceaifeedAdmin" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="11a04f2ef1ac1a8e028696bbc7c8ded0">
+        <source>%count% categories</source>
+        <target>catégories (%count%)</target>
+      </trans-unit>
+      <trans-unit id="957d6f20c8dfbec0c2483c0b6ebe460c">
+        <source>%count% category</source>
+        <target>%count% catégorie</target>
+      </trans-unit>
+      <trans-unit id="81ab5ca200a88e516528378f490b7b19">
+        <source>%count% excluded</source>
+        <target>exclus (%count%)</target>
+      </trans-unit>
+      <trans-unit id="281545d7a113e22b76e9913c18d29fff">
+        <source>%count% excluded product</source>
+        <target>%count% produit exclu</target>
+      </trans-unit>
+      <trans-unit id="f193fc154de5d5482fe06a41eef5b166">
+        <source>%count% excluded products</source>
+        <target>Produits exclus : %count%</target>
+      </trans-unit>
+      <trans-unit id="99864c7a36f3d900bd6396b72457299b">
+        <source>%count% hour</source>
+        <target>%count% heure</target>
+      </trans-unit>
+      <trans-unit id="47f57f11b9787b2a094e21ae7a720e44">
+        <source>%count% hours</source>
+        <target>%count% heures</target>
+      </trans-unit>
+      <trans-unit id="3c03af11447e6a42aaea09d893fb118a">
+        <source>%count% in feed</source>
+        <target>Dans le flux : %count%</target>
+      </trans-unit>
+      <trans-unit id="923251b9095bd945c5ad4ee46ca0df65">
+        <source>%count% manufacturer</source>
+        <target>%count% fabricant</target>
+      </trans-unit>
+      <trans-unit id="e404da8bc8758044e7c8d03e10818dcf">
+        <source>%count% manufacturers</source>
+        <target>fabricants (%count%)</target>
+      </trans-unit>
+      <trans-unit id="e552c8d06e5c94f683de76ac6e48dd90">
+        <source>%count% of %total% products</source>
+        <target>%count% sur %total% produits</target>
+      </trans-unit>
+      <trans-unit id="ee1c9ea61c04ddfad47f47cd72c3f643">
+        <source>%count% product</source>
+        <target>%count% produit</target>
+      </trans-unit>
+      <trans-unit id="78de86a20eb025cb0250bb9ae048678b">
+        <source>%count% products</source>
+        <target>Nombre de produits : %count%</target>
+      </trans-unit>
+      <trans-unit id="bcd72cf8c13424e4dc316a8fdb1d334b">
+        <source>%count% products cannot go to ChatGPT.</source>
+        <target>Produits qui ne peuvent pas aller dans ChatGPT : %count%.</target>
+      </trans-unit>
+      <trans-unit id="065535bdda4573cb22e480b016a4a25b">
+        <source>%count% selected</source>
+        <target>sélectionnés (%count%)</target>
+      </trans-unit>
+      <trans-unit id="ed2d826fb50d5c81e4a315757e52c0e1">
+        <source>%from%–%to% of %total%</source>
+        <target>%from%–%to% sur %total%</target>
+      </trans-unit>
+      <trans-unit id="dfa3c5b44d604ec3f53630cad3a3594e">
+        <source>%in% in feed, %rejected% rejected, %seconds% s</source>
+        <target>Dans le flux : %in%, rejetés : %rejected%, %seconds% s</target>
+      </trans-unit>
+      <trans-unit id="06380edadda7457e668481b13a2b1045">
+        <source>%seconds% s</source>
+        <target>%seconds% s</target>
+      </trans-unit>
+      <trans-unit id="e27544b9e9e9eaed00402728c646ccea">
+        <source>A feed for this country, language and currency already exists. Change one of them.</source>
+        <target>Un flux existe déjà pour ce pays, cette langue et cette devise. Modifiez l'un des trois.</target>
+      </trans-unit>
+      <trans-unit id="4d3d769b812b6faa6b76e1a8abaece2d">
+        <source>Active</source>
+        <target>Actif</target>
+      </trans-unit>
+      <trans-unit id="2143f8cb66482342b35208bdc3fd949c">
+        <source>Active filters</source>
+        <target>Filtres actifs</target>
+      </trans-unit>
+      <trans-unit id="8e572f3b6fefc6873c1abbfe421e6f65">
+        <source>Add feed</source>
+        <target>Ajouter un flux</target>
+      </trans-unit>
+      <trans-unit id="b1c94ca2fbc3e78fc30069c8d0f01680">
+        <source>All</source>
+        <target>Tous</target>
+      </trans-unit>
+      <trans-unit id="2d7d860c5dcec1aecdb4a28c6247855b">
+        <source>All changes saved</source>
+        <target>Toutes les modifications sont enregistrées</target>
+      </trans-unit>
+      <trans-unit id="1fc76e7ab91761085afdeb4250172dcf">
+        <source>All except %count%</source>
+        <target>Tous sauf %count%</target>
+      </trans-unit>
+      <trans-unit id="1cd227d33c31da71a9668d0cf7afd9ad">
+        <source>All except selected</source>
+        <target>Tous sauf la sélection</target>
+      </trans-unit>
+      <trans-unit id="9b1363da9503dbd4142c0274a88e8d4b">
+        <source>Assistant</source>
+        <target>Assistant</target>
+      </trans-unit>
+      <trans-unit id="faeaec9eda6bc4c8cb6e1a9156a858be">
+        <source>Availability</source>
+        <target>Disponibilité</target>
+      </trans-unit>
+      <trans-unit id="80b0853dfe511890175654c21a11adc7">
+        <source>Back in the feed. The change reaches ChatGPT with the next build.</source>
+        <target>Remis dans le flux. La modification arrivera dans ChatGPT avec la prochaine génération.</target>
+      </trans-unit>
+      <trans-unit id="ba7350aa2142050b069ede33c0ff53ff">
+        <source>Back to feed</source>
+        <target>Remettre dans le flux</target>
+      </trans-unit>
+      <trans-unit id="a0720aea928d6cbeab46550ad311184b">
+        <source>Both, combined</source>
+        <target>Les deux, combinés</target>
+      </trans-unit>
+      <trans-unit id="1be6f9eb563f3bf85c78b4219bf09de9">
+        <source>Brand</source>
+        <target>Marque</target>
+      </trans-unit>
+      <trans-unit id="6541d4747bf6dca13654093de07f15f3">
+        <source>Brand is required. Without it the product does not go to ChatGPT.</source>
+        <target>La marque est obligatoire. Sans elle, le produit ne va pas dans ChatGPT.</target>
+      </trans-unit>
+      <trans-unit id="d4b855f96b0dcd9e5fc3e5171527e9c0">
+        <source>Build now</source>
+        <target>Générer maintenant</target>
+      </trans-unit>
+      <trans-unit id="15aaf053fcba8aa466d072af7c3757c6">
+        <source>Build stopped</source>
+        <target>Génération arrêtée</target>
+      </trans-unit>
+      <trans-unit id="efa1377fbbcd6a021cf110ad5906b264">
+        <source>Build the file and turn on</source>
+        <target>Générer le fichier et activer</target>
+      </trans-unit>
+      <trans-unit id="f57ba9d4a1f59ecd4d0be67ca9b285dd">
+        <source>Build the file first.</source>
+        <target>Générez d'abord le fichier.</target>
+      </trans-unit>
+      <trans-unit id="1274595b70179cf7b766c9ae90e5e4a6">
+        <source>Build the file to check every product.</source>
+        <target>Générez le fichier pour vérifier chaque produit.</target>
+      </trans-unit>
+      <trans-unit id="96ab7f22049df4cdb022feac4155f133">
+        <source>Building… %done% of %total% products</source>
+        <target>Génération… %done% sur %total% produits</target>
+      </trans-unit>
+      <trans-unit id="c6c3220cbd514a2c5a69b56b711f4629">
+        <source>Building… %done% of %total% products. ChatGPT reads the previous file until this one is ready.</source>
+        <target>Génération… %done% sur %total% produits. ChatGPT lit le fichier précédent jusqu'à ce que celui-ci soit prêt.</target>
+      </trans-unit>
+      <trans-unit id="2d9f7fa495972ca9d3c905d6546a2a2b">
+        <source>Built</source>
+        <target>Généré</target>
+      </trans-unit>
+      <trans-unit id="6804ca4b65aa9fda8ea07d021b4d9c9c">
+        <source>Built by cron</source>
+        <target>Généré par le cron</target>
+      </trans-unit>
+      <trans-unit id="7830bf29709c04a351f4cf8c523e64bf">
+        <source>Built from the panel</source>
+        <target>Généré depuis le panneau</target>
+      </trans-unit>
+      <trans-unit id="e35fdfbc3c2b834158eb5c470cac8d95">
+        <source>CMS page: %name%</source>
+        <target>Page CMS : %name%</target>
+      </trans-unit>
+      <trans-unit id="ea4788705e6873b424c65e91c2846b19">
+        <source>Cancel</source>
+        <target>Annuler</target>
+      </trans-unit>
+      <trans-unit id="96c7d7f87187cc14ead1f887407d0edc">
+        <source>Catalog only</source>
+        <target>Catalogue uniquement</target>
+      </trans-unit>
+      <trans-unit id="af1b98adf7f686b84cd0b443e022b7a0">
+        <source>Categories</source>
+        <target>Catégories</target>
+      </trans-unit>
+      <trans-unit id="62239e6c0f995ae1fdc00d18b7905eac">
+        <source>ChatGPT</source>
+        <target>ChatGPT</target>
+      </trans-unit>
+      <trans-unit id="48a4704bf2761f4fdb2704d23020c03e">
+        <source>ChatGPT accepts JPEG and PNG images.</source>
+        <target>ChatGPT accepte les images JPEG et PNG.</target>
+      </trans-unit>
+      <trans-unit id="1614780cafedd003d970b26d7be7820b">
+        <source>ChatGPT downloads the feed from this address.</source>
+        <target>ChatGPT télécharge le flux à cette adresse.</target>
+      </trans-unit>
+      <trans-unit id="bb9187533e8c78d250174ee4b0d033d3">
+        <source>ChatGPT shows up to 150 characters of the title. Longer titles are shortened.</source>
+        <target>ChatGPT affiche jusqu'à 150 caractères du titre. Les titres plus longs sont raccourcis.</target>
+      </trans-unit>
+      <trans-unit id="37caad81ff3a27beb677dadca5bc8e73">
+        <source>Cheapest available</source>
+        <target>Le moins cher disponible</target>
+      </trans-unit>
+      <trans-unit id="060bf2d587991d8f090a1309b285291c">
+        <source>Check</source>
+        <target>Vérification</target>
+      </trans-unit>
+      <trans-unit id="cfba0a4a69a4cfb046242cf25606a74d">
+        <source>Check mapping</source>
+        <target>Vérifier la correspondance</target>
+      </trans-unit>
+      <trans-unit id="8e59f11c844f68de75f1caa00dbb05a9">
+        <source>Check these before you turn the feed on. You can change all of them later as well.</source>
+        <target>Vérifiez ces points avant d'activer le flux. Vous pourrez aussi tout modifier plus tard.</target>
+      </trans-unit>
+      <trans-unit id="d74216eb95bf3a00360ff2476792cd7c">
+        <source>Choose a country, language and currency that are active in the shop.</source>
+        <target>Choisissez un pays, une langue et une devise actifs dans la boutique.</target>
+      </trans-unit>
+      <trans-unit id="55b9a5e9f639793b29c74717fa9707ce">
+        <source>Choose a hosted URL as the delivery method and paste the feed address.</source>
+        <target>Choisissez une URL hébergée (hosted URL) comme mode de livraison et collez l'adresse du flux.</target>
+      </trans-unit>
+      <trans-unit id="5687df66b51898704f50aec663ef5021">
+        <source>Choose a shop first.</source>
+        <target>Choisissez d'abord une boutique.</target>
+      </trans-unit>
+      <trans-unit id="0a1ee1562080652f3ac1c804cb898e9c">
+        <source>Choose a shop to see this screen. Use the shop selector at the top of PrestaShop: every shop has its own feeds.</source>
+        <target>Choisissez une boutique pour voir cet écran. Utilisez le sélecteur de boutique en haut de PrestaShop : chaque boutique a ses propres flux.</target>
+      </trans-unit>
+      <trans-unit id="6a545961b17a7789f4944bee6e6079cf">
+        <source>Choose the same country and currency as this feed: %country%, %currency%.</source>
+        <target>Choisissez le même pays et la même devise que pour ce flux : %country%, %currency%.</target>
+      </trans-unit>
+      <trans-unit id="3f5748180b97670c76864cc800c2b895">
+        <source>Choose which products go to the feed</source>
+        <target>Choisissez les produits qui vont dans le flux</target>
+      </trans-unit>
+      <trans-unit id="a588b1abc58b8b758c4b34b69b9e10bb">
+        <source>Copied</source>
+        <target>Copié</target>
+      </trans-unit>
+      <trans-unit id="5fb63579fc981698f97d55bfecb213ea">
+        <source>Copy</source>
+        <target>Copier</target>
+      </trans-unit>
+      <trans-unit id="ab6843401b4efaada0506ff08ae3f18d">
+        <source>Could not copy. Select the text and copy it manually.</source>
+        <target>Copie impossible. Sélectionnez le texte et copiez-le manuellement.</target>
+      </trans-unit>
+      <trans-unit id="59716c97497eb9694541f7c3d37b1a4d">
+        <source>Country</source>
+        <target>Pays</target>
+      </trans-unit>
+      <trans-unit id="9a85fd707716c01c8a1633ca3bec694d">
+        <source>Create a new address? The current one stops working at once and ChatGPT cannot fetch the feed until you paste the new one in Business Hub.</source>
+        <target>Créer une nouvelle adresse ? L'adresse actuelle cesse de fonctionner immédiatement et ChatGPT ne pourra pas récupérer le flux tant que vous n'aurez pas collé la nouvelle dans Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="4cfc803be57ed7af596b4ee1c93c07b4">
+        <source>Create draft feed</source>
+        <target>Créer un brouillon de flux</target>
+      </trans-unit>
+      <trans-unit id="5144a9adfce5a7d475bb8194a4a310a5">
+        <source>Create new address</source>
+        <target>Créer une nouvelle adresse</target>
+      </trans-unit>
+      <trans-unit id="1b793db6c00482d633b29701c7bcb08c">
+        <source>Cron</source>
+        <target>Cron</target>
+      </trans-unit>
+      <trans-unit id="ae175ea7bb9516d66bbd697e498d5396">
+        <source>Cron job</source>
+        <target>Tâche cron</target>
+      </trans-unit>
+      <trans-unit id="386c339d37e737a436499d423a77df0c">
+        <source>Currency</source>
+        <target>Devise</target>
+      </trans-unit>
+      <trans-unit id="453285b6165384fcfca5515cd1702815">
+        <source>Data for ChatGPT</source>
+        <target>Données pour ChatGPT</target>
+      </trans-unit>
+      <trans-unit id="e49638633378d3c21dd1c395b1920aab">
+        <source>Days to return</source>
+        <target>Jours pour le retour</target>
+      </trans-unit>
+      <trans-unit id="bff13ed1cd5b83b03f024f1eb6524337">
+        <source>Default carrier</source>
+        <target>Transporteur par défaut</target>
+      </trans-unit>
+      <trans-unit id="08cc15976b73872cf905e62d42379fb5">
+        <source>Description from</source>
+        <target>Description issue de</target>
+      </trans-unit>
+      <trans-unit id="8579bc1756aa48ad9eb26f755aaeae29">
+        <source>Description shortened to 5,000 characters</source>
+        <target>Description raccourcie à 5 000 caractères</target>
+      </trans-unit>
+      <trans-unit id="0391890682374aba57d5683c01c7bffc">
+        <source>Do not send</source>
+        <target>Ne pas envoyer</target>
+      </trans-unit>
+      <trans-unit id="d5ef96e383d376beeec28da7acfea516">
+        <source>Download file</source>
+        <target>Télécharger le fichier</target>
+      </trans-unit>
+      <trans-unit id="f03ab16cd58372c77ba45a3d9a5a1cb9">
+        <source>Draft</source>
+        <target>Brouillon</target>
+      </trans-unit>
+      <trans-unit id="4b3e9f31a27a2f1485b9a507191962bb">
+        <source>Each combination separately</source>
+        <target>Chaque déclinaison séparément</target>
+      </trans-unit>
+      <trans-unit id="38dcfe97230f5eee7bf911f3b56f955a">
+        <source>Edit product</source>
+        <target>Modifier le produit</target>
+      </trans-unit>
+      <trans-unit id="8603079e8c92169985dde29a35b24506">
+        <source>Enter the seller name.</source>
+        <target>Saisissez le nom du vendeur.</target>
+      </trans-unit>
+      <trans-unit id="902b0d55fddef6f8d651fe1035b7d4bd">
+        <source>Error</source>
+        <target>Erreur</target>
+      </trans-unit>
+      <trans-unit id="a4ecfc70574394990cf17bd83df499f7">
+        <source>Event</source>
+        <target>Événement</target>
+      </trans-unit>
+      <trans-unit id="13787cfb1a15ae6690a29d3895c54de9">
+        <source>Everywhere</source>
+        <target>Partout</target>
+      </trans-unit>
+      <trans-unit id="843f2812f595e7ec7c5036e89fde02d6">
+        <source>Exclude</source>
+        <target>Exclure</target>
+      </trans-unit>
+      <trans-unit id="002834942df497b58ab93ffc6ce141e4">
+        <source>Exclude from feed</source>
+        <target>Exclure du flux</target>
+      </trans-unit>
+      <trans-unit id="122180683375b33fd7171ebba4660f80">
+        <source>Excluded</source>
+        <target>Exclus</target>
+      </trans-unit>
+      <trans-unit id="054077d9eb50148534a38fa9d6316dd3">
+        <source>Excluded from the feed. The change reaches ChatGPT with the next build.</source>
+        <target>Exclu du flux. La modification arrivera dans ChatGPT avec la prochaine génération.</target>
+      </trans-unit>
+      <trans-unit id="e8a9f88da7fb7fb5ffc20ed0958f21a8">
+        <source>Excluded products</source>
+        <target>Produits exclus</target>
+      </trans-unit>
+      <trans-unit id="a80425472d94ae02c836da5b6f205b7b">
+        <source>Feed</source>
+        <target>Feed</target>
+      </trans-unit>
+      <trans-unit id="c5b2588e2f02e22777091f8a3f947e24">
+        <source>Feed address</source>
+        <target>Adresse du flux</target>
+      </trans-unit>
+      <trans-unit id="bf896abb578d89e1b0406965f4e4ffaf">
+        <source>Fetched by OpenAI</source>
+        <target>Récupéré par OpenAI</target>
+      </trans-unit>
+      <trans-unit id="1bd7f72decec9fb5b51a58447b152d38">
+        <source>File format</source>
+        <target>Format de fichier</target>
+      </trans-unit>
+      <trans-unit id="e7c3a6d956b81964fb1cd7f126fd0bbc">
+        <source>File sent, %size% KB</source>
+        <target>Fichier envoyé, %size% Ko</target>
+      </trans-unit>
+      <trans-unit id="4c835b5cc24030fcda1c96d1b41a21be">
+        <source>Filters and mapping are copied once. After that the feeds are independent.</source>
+        <target>Les filtres et la correspondance sont copiés une seule fois. Ensuite, les flux sont indépendants.</target>
+      </trans-unit>
+      <trans-unit id="ad8ee458f29819f5b988423d027df3a5">
+        <source>Format changed. Build the feed to create the file in the new format.</source>
+        <target>Format modifié. Générez le flux pour créer le fichier dans le nouveau format.</target>
+      </trans-unit>
+      <trans-unit id="703c081c26ed52038e5a166544310e4d">
+        <source>From carriers</source>
+        <target>Selon les transporteurs</target>
+      </trans-unit>
+      <trans-unit id="8c0c3d9b4e5384a6d224c10b0ad183c2">
+        <source>Full description</source>
+        <target>Description complète</target>
+      </trans-unit>
+      <trans-unit id="13b88f386f45cd796394b0312e8df56c">
+        <source>GTIN</source>
+        <target>GTIN</target>
+      </trans-unit>
+      <trans-unit id="c6af8249ab50e0d9c866065d99ed07c0">
+        <source>GTIN from %source%</source>
+        <target>GTIN depuis %source%</target>
+      </trans-unit>
+      <trans-unit id="5c5f06440fcb85cd5c8cfafe32e34b78">
+        <source>Generated</source>
+        <target>Généré</target>
+      </trans-unit>
+      <trans-unit id="4d0f98578ddd1db2b9bea9e5cf5603d1">
+        <source>Go to Overview</source>
+        <target>Aller à la Vue d'ensemble</target>
+      </trans-unit>
+      <trans-unit id="75d6ef0799794ec02e7172ba25f39494">
+        <source>How to add it in ChatGPT</source>
+        <target>Comment l'ajouter dans ChatGPT</target>
+      </trans-unit>
+      <trans-unit id="b718adec73e04ce3ec720dd11a06a308">
+        <source>ID</source>
+        <target>ID</target>
+      </trans-unit>
+      <trans-unit id="e2da36de4fe1aaf514aaef4ecca2c8ec">
+        <source>Identifiers</source>
+        <target>Identifiants</target>
+      </trans-unit>
+      <trans-unit id="06a4817321cb6eb28f31fc0e01cd6f41">
+        <source>Image is not JPEG or PNG</source>
+        <target>L'image n'est ni au format JPEG ni PNG</target>
+      </trans-unit>
+      <trans-unit id="c8b67271027c00996a585be47a0c0967">
+        <source>Image size</source>
+        <target>Taille d'image</target>
+      </trans-unit>
+      <trans-unit id="5c80a32d717b1822ebe71ecaddea9863">
+        <source>Images and variants</source>
+        <target>Images et variantes</target>
+      </trans-unit>
+      <trans-unit id="6a1bce563c36ecdd7b50312f20054aff">
+        <source>In ChatGPT Business Hub open Products and choose upload.</source>
+        <target>Dans ChatGPT Business Hub, ouvrez Produits et choisissez l'import.</target>
+      </trans-unit>
+      <trans-unit id="648cf434d273d7b904c1681549f944ea">
+        <source>In feed</source>
+        <target>Dans le flux</target>
+      </trans-unit>
+      <trans-unit id="5a871217452fa0e765ff56d3498daf11">
+        <source>In stock only (min. %count%)</source>
+        <target>En stock uniquement (min. %count%)</target>
+      </trans-unit>
+      <trans-unit id="40d0160b971ecb70c77a03f55bef445f">
+        <source>Invalid GTIN, not sent</source>
+        <target>GTIN invalide, non envoyé</target>
+      </trans-unit>
+      <trans-unit id="b8784be7de66d980a9cb63f40c718925">
+        <source>Invalid security token, please reload the page and try again.</source>
+        <target>Jeton de sécurité invalide. Veuillez recharger la page et réessayer.</target>
+      </trans-unit>
+      <trans-unit id="642facf67e0ad311eee88b3ab8381590">
+        <source>Issue</source>
+        <target>Problème</target>
+      </trans-unit>
+      <trans-unit id="80b768b15c3693e345a436b9dc0ea36f">
+        <source>Issues</source>
+        <target>Problèmes</target>
+      </trans-unit>
+      <trans-unit id="0740c98b63c78442aad2eb2bb3f2eb80">
+        <source>Item ID</source>
+        <target>ID de l'article</target>
+      </trans-unit>
+      <trans-unit id="4994a8ffeba4ac3140beb89e8d41f174">
+        <source>Language</source>
+        <target>Langue</target>
+      </trans-unit>
+      <trans-unit id="578d6ab7ff99fbdd76f561e384a8de43">
+        <source>Last fetched by OpenAI</source>
+        <target>Dernière récupération par OpenAI</target>
+      </trans-unit>
+      <trans-unit id="c318b230bb485d7c4f2bdec93d58e4f5">
+        <source>Last run</source>
+        <target>Dernière exécution</target>
+      </trans-unit>
+      <trans-unit id="ce0be71e33226e4c1db2bcea5959f16b">
+        <source>Log</source>
+        <target>Journal</target>
+      </trans-unit>
+      <trans-unit id="294598238a4d88a9920c7e6fba9bb843">
+        <source>MPN</source>
+        <target>MPN</target>
+      </trans-unit>
+      <trans-unit id="054bb02ae11a3f15119968bbae0a3f85">
+        <source>MPN field</source>
+        <target>Champ MPN</target>
+      </trans-unit>
+      <trans-unit id="c0bd7654d5b278e65f21cf4e9153fdb4">
+        <source>Manufacturer</source>
+        <target>Fabricant</target>
+      </trans-unit>
+      <trans-unit id="2377be3c2ad9b435ba277a73f0f1ca76">
+        <source>Manufacturers</source>
+        <target>Fabricants</target>
+      </trans-unit>
+      <trans-unit id="0014f8b96d996135614c21355a053994">
+        <source>Mapping</source>
+        <target>Correspondance</target>
+      </trans-unit>
+      <trans-unit id="f6f474190879b42d1c0a5dd9d257ded7">
+        <source>Minimum stock</source>
+        <target>Stock minimum</target>
+      </trans-unit>
+      <trans-unit id="f473b0173c6b94a99db2c5355c2974df">
+        <source>Most common issues</source>
+        <target>Problèmes les plus fréquents</target>
+      </trans-unit>
+      <trans-unit id="df39efd2690bbb61bbd85af3f2687e57">
+        <source>Most often: %issue%.</source>
+        <target>Le plus souvent : %issue%.</target>
+      </trans-unit>
+      <trans-unit id="a11476222986b3044c5f817edd53e3ae">
+        <source>Name, SKU, EAN…</source>
+        <target>Nom, référence, EAN…</target>
+      </trans-unit>
+      <trans-unit id="6e7b34fa59e1bd229b207892956dc41c">
+        <source>Never</source>
+        <target>Jamais</target>
+      </trans-unit>
+      <trans-unit id="393d8c6bc7a04264bd9523dc8c92b818">
+        <source>New address</source>
+        <target>Nouvelle adresse</target>
+      </trans-unit>
+      <trans-unit id="a69e32573c849adf11d494742d50320b">
+        <source>New address created. Paste it in ChatGPT Business Hub.</source>
+        <target>Nouvelle adresse créée. Collez-la dans ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="542169c8fa737777641d0be5931d3621">
+        <source>New feed</source>
+        <target>Nouveau flux</target>
+      </trans-unit>
+      <trans-unit id="374bea6cf8bd1e8fd64570b629cc6562">
+        <source>Next page</source>
+        <target>Page suivante</target>
+      </trans-unit>
+      <trans-unit id="8d04916b4504b95e7b6fb574968d9f09">
+        <source>Next run</source>
+        <target>Prochaine exécution</target>
+      </trans-unit>
+      <trans-unit id="b342e1336f891e8fc384c6473a2944a6">
+        <source>No GTIN</source>
+        <target>Pas de GTIN</target>
+      </trans-unit>
+      <trans-unit id="8e41eae149ff3fa38cc9c4fde945f2c3">
+        <source>No brand</source>
+        <target>Pas de marque</target>
+      </trans-unit>
+      <trans-unit id="2c558cc28db07008978d9dd75f8d5e4e">
+        <source>No build in progress.</source>
+        <target>Aucune génération en cours.</target>
+      </trans-unit>
+      <trans-unit id="3751f458343c4e1fb52d8bcaf1ee0416">
+        <source>No connection to the shop. Check your network and try again.</source>
+        <target>Pas de connexion à la boutique. Vérifiez votre réseau et réessayez.</target>
+      </trans-unit>
+      <trans-unit id="9b7ccbda7073f6ae470fbad435accb8f">
+        <source>No description</source>
+        <target>Pas de description</target>
+      </trans-unit>
+      <trans-unit id="5caf74c841b062ec0fd49267963664c2">
+        <source>No feeds yet. Add the first one to show your products in ChatGPT.</source>
+        <target>Aucun flux pour l'instant. Ajoutez le premier pour afficher vos produits dans ChatGPT.</target>
+      </trans-unit>
+      <trans-unit id="9dd7104e68d1b5f994264b9387c9d271">
+        <source>No image</source>
+        <target>Pas d'image</target>
+      </trans-unit>
+      <trans-unit id="bf6b17114874a82603d3de35a243d798">
+        <source>No products match these filters.</source>
+        <target>Aucun produit ne correspond à ces filtres.</target>
+      </trans-unit>
+      <trans-unit id="e5674b377202371aace128562065bddd">
+        <source>No shipping cost</source>
+        <target>Pas de frais de livraison</target>
+      </trans-unit>
+      <trans-unit id="b024381f0498329c791a3991c10660af">
+        <source>No title</source>
+        <target>Pas de titre</target>
+      </trans-unit>
+      <trans-unit id="983e45d9f14c8e4b92b207877e7cabb0">
+        <source>None.</source>
+        <target>Aucun.</target>
+      </trans-unit>
+      <trans-unit id="237bc627c2bececad368867a4fe2bc08">
+        <source>None. Every active product is included.</source>
+        <target>Aucun. Tous les produits actifs sont inclus.</target>
+      </trans-unit>
+      <trans-unit id="989bd2aa0c525c961f84f0e63b8c9f9d">
+        <source>None. Issues appear here after the first build.</source>
+        <target>Aucun. Les problèmes apparaîtront ici après la première génération.</target>
+      </trans-unit>
+      <trans-unit id="cd219541bd290936b62cff1d189fa07c">
+        <source>None. You can also exclude products from the Products tab.</source>
+        <target>Aucun. Vous pouvez aussi exclure des produits depuis l'onglet Produits.</target>
+      </trans-unit>
+      <trans-unit id="cd230a246b6bba3c3652d5b15b86b2ea">
+        <source>Not in the feed.</source>
+        <target>Pas dans le flux.</target>
+      </trans-unit>
+      <trans-unit id="6b0b3a8d3756f7020a0c08b209d5c01b">
+        <source>Not set up</source>
+        <target>Non configuré</target>
+      </trans-unit>
+      <trans-unit id="9d76aca60838d896fb7754d4a890eb9d">
+        <source>Not yet</source>
+        <target>Pas encore</target>
+      </trans-unit>
+      <trans-unit id="3dc32d3c909d91a65301a8cc9abcc270">
+        <source>Nothing yet. Builds and fetches by OpenAI appear here.</source>
+        <target>Rien pour l'instant. Les générations et les récupérations par OpenAI apparaîtront ici.</target>
+      </trans-unit>
+      <trans-unit id="e56fc964976b3770a35b2d6fb4b78224">
+        <source>Nowhere</source>
+        <target>Nulle part</target>
+      </trans-unit>
+      <trans-unit id="e0aa021e21dddbd6d8cecec71e9cf564">
+        <source>OK</source>
+        <target>OK</target>
+      </trans-unit>
+      <trans-unit id="729a87054dce75e7fa8b982dd6876110">
+        <source>One feed per country, language and currency. Use the same country and currency you chose in ChatGPT Business Hub.</source>
+        <target>Un flux par pays, langue et devise. Utilisez le même pays et la même devise que dans ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="c4a35e3c3d30ae31da7b7a6b03bd353b">
+        <source>One item per product</source>
+        <target>Un article par produit</target>
+      </trans-unit>
+      <trans-unit id="a8821aa267d9f7b4f5de4d3e07e73346">
+        <source>Only %count% selected</source>
+        <target>Seulement %count% sélectionnés</target>
+      </trans-unit>
+      <trans-unit id="b45855b541241445545851e9946470cf">
+        <source>Only selected</source>
+        <target>Uniquement la sélection</target>
+      </trans-unit>
+      <trans-unit id="2198f317c2988ff331c00f5ce7c0adbe">
+        <source>Only this format is built. After a change, the next build uses the new format.</source>
+        <target>Seul ce format est généré. Après un changement, la génération suivante utilise le nouveau format.</target>
+      </trans-unit>
+      <trans-unit id="9c390edd794130a94e65d22270e03002">
+        <source>Only this format is built. You can change it later; the feed address stays the same.</source>
+        <target>Seul ce format est généré. Vous pourrez le modifier plus tard ; l'adresse du flux reste la même.</target>
+      </trans-unit>
+      <trans-unit id="3b878279a04dc47d60932cb294d96259">
+        <source>Overview</source>
+        <target>Vue d'ensemble</target>
+      </trans-unit>
+      <trans-unit id="105b296a83f9c105355403f3332af50f">
+        <source>Pause</source>
+        <target>Suspendre</target>
+      </trans-unit>
+      <trans-unit id="e99180abf47a8b3a856e0bcb2656990a">
+        <source>Paused</source>
+        <target>Suspendu</target>
+      </trans-unit>
+      <trans-unit id="16ded2dc32322d80ce2362a47f4d7ef4">
+        <source>Previous page</source>
+        <target>Page précédente</target>
+      </trans-unit>
+      <trans-unit id="8da2ac25ecf1bab71947cf491dd4ecff">
+        <source>Price is zero</source>
+        <target>Le prix est nul</target>
+      </trans-unit>
+      <trans-unit id="e16dd6e118732c5d1586d6aba0b62f3a">
+        <source>Prices</source>
+        <target>Prix</target>
+      </trans-unit>
+      <trans-unit id="f12caa8cfce87414f714d6cafacb9b60">
+        <source>Prices include tax</source>
+        <target>Prix TTC</target>
+      </trans-unit>
+      <trans-unit id="56c34c6410dd45c5cec44149ad0ce037">
+        <source>Privacy policy</source>
+        <target>Politique de confidentialité</target>
+      </trans-unit>
+      <trans-unit id="deb10517653c255364175796ace3553f">
+        <source>Product</source>
+        <target>Produit</target>
+      </trans-unit>
+      <trans-unit id="97f08a40f22a625d0cbfe03db3349108">
+        <source>Product ID</source>
+        <target>ID du produit</target>
+      </trans-unit>
+      <trans-unit id="36a6cd61e07149443eeb2383b5195164">
+        <source>Product feeds for AI shopping assistants. Starts with ChatGPT: the module builds the feed and serves it at an address you paste in ChatGPT Business Hub.</source>
+        <target>Flux de produits pour les assistants d'achat IA. En commençant par ChatGPT : le module génère le flux et le met à disposition à une adresse que vous collez dans ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="068f80c7519d0528fb08e82137a72131">
+        <source>Products</source>
+        <target>Produits</target>
+      </trans-unit>
+      <trans-unit id="c7775eeb403e783921c9e7b3ef00d4dc">
+        <source>Products are checked while the file is built. Build the feed on the Overview tab.</source>
+        <target>Les produits sont vérifiés pendant la génération du fichier. Générez le flux dans l'onglet Vue d'ensemble.</target>
+      </trans-unit>
+      <trans-unit id="a1bde5cf3120923b8b326c1633efa5b6">
+        <source>Products checked by the module before the file is built.</source>
+        <target>Produits vérifiés par le module avant la génération du fichier.</target>
+      </trans-unit>
+      <trans-unit id="d6a593d0e0d9992f5c96a20a61c8fd84">
+        <source>Products in this feed</source>
+        <target>Produits de ce flux</target>
+      </trans-unit>
+      <trans-unit id="101ca77dec0df7d2f721467aef2a03d8">
+        <source>Products with combinations</source>
+        <target>Produits avec déclinaisons</target>
+      </trans-unit>
+      <trans-unit id="8c385a45392c51ce08926be04aad2b86">
+        <source>Products with warnings go to the feed. Rejected products wait until they are fixed.</source>
+        <target>Les produits avec un avertissement vont dans le flux. Les produits rejetés attendent d'être corrigés.</target>
+      </trans-unit>
+      <trans-unit id="69dce215747a644dc97b2ca7939598b3">
+        <source>Quince AI Feed</source>
+        <target>Quince AI Feed</target>
+      </trans-unit>
+      <trans-unit id="e7d31fc0602fb2ede144d18cdffd816b">
+        <source>Ready</source>
+        <target>Prêt</target>
+      </trans-unit>
+      <trans-unit id="1d58aefd5a4726a7ec88cbfcf152af8e">
+        <source>Rebuild every</source>
+        <target>Régénérer toutes les</target>
+      </trans-unit>
+      <trans-unit id="8092fc81e5c5316cb05b5957f4e82406">
+        <source>Recommended: every %count% hours</source>
+        <target>Recommandé : toutes les %count% heures</target>
+      </trans-unit>
+      <trans-unit id="f5e600165c4c0c22c257372f3da28e1b">
+        <source>Recommended: every hour</source>
+        <target>Recommandé : toutes les heures</target>
+      </trans-unit>
+      <trans-unit id="63d5049791d9d79d86e9a108b0a999ca">
+        <source>Reference</source>
+        <target>Référence</target>
+      </trans-unit>
+      <trans-unit id="d37b1f6c0512e2118cee17fea015b699">
+        <source>Rejected</source>
+        <target>Rejetés</target>
+      </trans-unit>
+      <trans-unit id="1063e38cb53d94d386f21227fcd84717">
+        <source>Remove</source>
+        <target>Supprimer</target>
+      </trans-unit>
+      <trans-unit id="8eea62084ca7e541d918e823422bd82e">
+        <source>Result</source>
+        <target>Résultat</target>
+      </trans-unit>
+      <trans-unit id="f1cefec9e2196c672a622347f1fbc325">
+        <source>Resume</source>
+        <target>Reprendre</target>
+      </trans-unit>
+      <trans-unit id="13cc1f7b2daf32313448c607192405a1">
+        <source>Return policy</source>
+        <target>Politique de retour</target>
+      </trans-unit>
+      <trans-unit id="4dec486146820cda3c35b2a8cc63aa78">
+        <source>Returns and shop pages</source>
+        <target>Retours et pages de la boutique</target>
+      </trans-unit>
+      <trans-unit id="4ab21df768c228b03532d1901398f4ad">
+        <source>Review rejected products</source>
+        <target>Examiner les produits rejetés</target>
+      </trans-unit>
+      <trans-unit id="e746cab66d7239dc615aa063869ab2d2">
+        <source>Review the upload in Business Hub and fix the errors it shows.</source>
+        <target>Vérifiez l'import dans Business Hub et corrigez les erreurs qu'il signale.</target>
+      </trans-unit>
+      <trans-unit id="294df7f1250ae104eb34bd7fb01526d2">
+        <source>Runs</source>
+        <target>Fonctionne</target>
+      </trans-unit>
+      <trans-unit id="6665e3761028c84e1d228de3432229ed">
+        <source>SKU</source>
+        <target>Référence</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Enregistrer</target>
+      </trans-unit>
+      <trans-unit id="248336101b461380a4b2391a7625493d">
+        <source>Saved</source>
+        <target>Enregistré</target>
+      </trans-unit>
+      <trans-unit id="ca2e1327a40f563d482cd646d1d65a97">
+        <source>Saved. The feed is rebuilt on the next cron run.</source>
+        <target>Enregistré. Le flux sera régénéré à la prochaine exécution du cron.</target>
+      </trans-unit>
+      <trans-unit id="25f7347236b51a5eae4ba01a7862cb55">
+        <source>Schedule</source>
+        <target>Planification</target>
+      </trans-unit>
+      <trans-unit id="13348442cc6a27032d2b4aa28b75a5d3">
+        <source>Search</source>
+        <target>Rechercher</target>
+      </trans-unit>
+      <trans-unit id="2ba18b8df558ceaabcc89f3a16772a9b">
+        <source>Search only</source>
+        <target>Recherche uniquement</target>
+      </trans-unit>
+      <trans-unit id="d5c6290057e29f667d8546a36f918c4d">
+        <source>See the log</source>
+        <target>Voir le journal</target>
+      </trans-unit>
+      <trans-unit id="083dcf47d5258ef6b332a8c4ee446255">
+        <source>Select %name%</source>
+        <target>Sélectionner : %name%</target>
+      </trans-unit>
+      <trans-unit id="5b7b54d2e06c7a88fffc23dbb938b527">
+        <source>Select all products on this page</source>
+        <target>Sélectionner tous les produits de cette page</target>
+      </trans-unit>
+      <trans-unit id="26d1ee493c5bc8c1bcef75f9be8ecee9">
+        <source>Select products first.</source>
+        <target>Sélectionnez d'abord des produits.</target>
+      </trans-unit>
+      <trans-unit id="1e62e6ce22608229f9e7d30baae981ee">
+        <source>Seller</source>
+        <target>Vendeur</target>
+      </trans-unit>
+      <trans-unit id="0ec3c0039631aaa3d7ac1e6405153354">
+        <source>Seller details, schedule and the log of every build.</source>
+        <target>Informations du vendeur, planification et journal de chaque génération.</target>
+      </trans-unit>
+      <trans-unit id="88f7bed6a24843bb3009984258df148b">
+        <source>Seller name</source>
+        <target>Nom du vendeur</target>
+      </trans-unit>
+      <trans-unit id="76ed0cb6b352ef8d800892acde850bac">
+        <source>Send additional images</source>
+        <target>Envoyer les images supplémentaires</target>
+      </trans-unit>
+      <trans-unit id="7d1d8d93498806b5eef5e7c9e394c2e2">
+        <source>Sent as plain text, up to 5,000 characters.</source>
+        <target>Envoyée en texte brut, jusqu'à 5 000 caractères.</target>
+      </trans-unit>
+      <trans-unit id="f4f70727dc34561dfde1a3c529b6205c">
+        <source>Settings</source>
+        <target>Paramètres</target>
+      </trans-unit>
+      <trans-unit id="ea9cf7e47ff33b2be14e6dd07cbcefc6">
+        <source>Shipping</source>
+        <target>Livraison</target>
+      </trans-unit>
+      <trans-unit id="e93c33bd1341ab74195430daeb63db13">
+        <source>Shop name</source>
+        <target>Nom de la boutique</target>
+      </trans-unit>
+      <trans-unit id="c1069a480848e06782b81b8bea9c0c94">
+        <source>Short description</source>
+        <target>Résumé</target>
+      </trans-unit>
+      <trans-unit id="99ca6c712cc6004ecbec53e8adff2cbd">
+        <source>Shown in ChatGPT next to every product. Taken from the shop name.</source>
+        <target>Affiché dans ChatGPT à côté de chaque produit. Repris du nom de la boutique.</target>
+      </trans-unit>
+      <trans-unit id="1125985ecf831fcfc15e206f19aa1536">
+        <source>Skip out-of-stock products</source>
+        <target>Ignorer les produits en rupture de stock</target>
+      </trans-unit>
+      <trans-unit id="5ebe403c753fab8887366d4d2d760ee3">
+        <source>Something went wrong. Reload the page and try again.</source>
+        <target>Une erreur est survenue. Rechargez la page et réessayez.</target>
+      </trans-unit>
+      <trans-unit id="46520e558bde7e2768a57c6728814425">
+        <source>Start empty</source>
+        <target>Partir de zéro</target>
+      </trans-unit>
+      <trans-unit id="3d49a4d1d5599997d690a7d6b8efd97c">
+        <source>Start from an existing feed</source>
+        <target>Partir d'un flux existant</target>
+      </trans-unit>
+      <trans-unit id="46a2a41cc6e552044816a2d04634545d">
+        <source>State</source>
+        <target>État</target>
+      </trans-unit>
+      <trans-unit id="8aa138c457bbdce1189c8187b3d06ba5">
+        <source>Stock and visibility</source>
+        <target>Stock et visibilité</target>
+      </trans-unit>
+      <trans-unit id="8284ae5df53e6e7ffc1f2cc67ae68765">
+        <source>Supplier reference</source>
+        <target>Référence fournisseur</target>
+      </trans-unit>
+      <trans-unit id="6f1bf85c9ebb3c7fa26251e1e335e032">
+        <source>Terms</source>
+        <target>Conditions générales de vente</target>
+      </trans-unit>
+      <trans-unit id="8957b8a4d2d2d8f7e4c5f7a4c365255f">
+        <source>Texts</source>
+        <target>Textes</target>
+      </trans-unit>
+      <trans-unit id="dd046fe57450caa1611c576c65eb018a">
+        <source>The cost is calculated like in the cart: the cheapest carrier that delivers the product to the feed country, with its price for the product's weight or price, handling fee and tax. Products without a calculated cost get a warning.</source>
+        <target>Les frais sont calculés comme dans le panier : le transporteur le moins cher qui livre le produit dans le pays du flux, avec son tarif selon le poids ou le prix du produit, les frais de manutention et la taxe. Les produits sans frais calculés reçoivent un avertissement.</target>
+      </trans-unit>
+      <trans-unit id="11be12c20353f8736bdf4982513b61ec">
+        <source>The cost is the carrier's rate for the product's weight or price plus the product's additional shipping cost, with tax. Products without a calculated cost get a warning.</source>
+        <target>Les frais correspondent au tarif du transporteur selon le poids ou le prix du produit, plus les frais de port supplémentaires du produit, taxe comprise. Les produits sans frais calculés reçoivent un avertissement.</target>
+      </trans-unit>
+      <trans-unit id="32d08d1c38177ca3d4046f99df1efe4c">
+        <source>The cron rebuilds active feeds when products have changed.</source>
+        <target>Le cron régénère les flux actifs lorsque les produits ont changé.</target>
+      </trans-unit>
+      <trans-unit id="dd3c562eb60a7107b02b30bd58a5fbad">
+        <source>The current address stops working. Paste the new one in Business Hub.</source>
+        <target>L'adresse actuelle cesse de fonctionner. Collez la nouvelle dans Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="8df17accde11c787597763e68f55588f">
+        <source>The feed address does not work yet</source>
+        <target>L'adresse du flux ne fonctionne pas encore</target>
+      </trans-unit>
+      <trans-unit id="488b243b12b80b53b1a7e2de2c55d82d">
+        <source>The feed file has not been built yet.</source>
+        <target>Le fichier du flux n'a pas encore été généré.</target>
+      </trans-unit>
+      <trans-unit id="b64d9cbf2e1855692ce6770c9294ae29">
+        <source>The feed is on.</source>
+        <target>Le flux est activé.</target>
+      </trans-unit>
+      <trans-unit id="19f09fccee32198c1bf244af0aa92be9">
+        <source>The feed is on. The cron rebuilds it when products change.</source>
+        <target>Le flux est activé. Le cron le régénère lorsque les produits changent.</target>
+      </trans-unit>
+      <trans-unit id="62ace939eaea4f85635c38b921fc4267">
+        <source>The feed is paused. ChatGPT keeps reading the last file.</source>
+        <target>Le flux est suspendu. ChatGPT continue de lire le dernier fichier.</target>
+      </trans-unit>
+      <trans-unit id="7b62c96e69da181dabe57019490f74b1">
+        <source>The feed is saved as a draft. Its address does not work yet.</source>
+        <target>Le flux est enregistré comme brouillon. Son adresse ne fonctionne pas encore.</target>
+      </trans-unit>
+      <trans-unit id="0595d1edcae3e87feda8045ba5f8dea1">
+        <source>The feed was deleted.</source>
+        <target>Le flux a été supprimé.</target>
+      </trans-unit>
+      <trans-unit id="31427b9d9543f752d2e59b0bd9c2e81c">
+        <source>The last build at %date% stopped: %reason% ChatGPT kept reading the previous file.</source>
+        <target>La dernière génération du %date% s'est arrêtée : %reason% ChatGPT a continué de lire le fichier précédent.</target>
+      </trans-unit>
+      <trans-unit id="457b0d1d610f7b25663796a48e59d9a0">
+        <source>The module cannot replace the feed file.</source>
+        <target>Le module ne peut pas remplacer le fichier du flux.</target>
+      </trans-unit>
+      <trans-unit id="39e8bc196cb733625da6c160ae81c20c">
+        <source>The module cannot write the feed file.</source>
+        <target>Le module ne peut pas écrire le fichier du flux.</target>
+      </trans-unit>
+      <trans-unit id="4d7507a6f12d470433d4a730351acf77">
+        <source>The module cannot write to its storage folder.</source>
+        <target>Le module ne peut pas écrire dans son dossier de stockage.</target>
+      </trans-unit>
+      <trans-unit id="a49866de51ad24a88f54798851728d19">
+        <source>The price after a catalog discount goes as the sale price. When a discount starts or ends, the feed is rebuilt on the next cron run.</source>
+        <target>Le prix après une réduction catalogue est envoyé comme prix soldé. Lorsqu'une réduction commence ou se termine, le flux est régénéré à la prochaine exécution du cron.</target>
+      </trans-unit>
+      <trans-unit id="b09fec543b64d0b9cfc903c9700c9f23">
+        <source>The product does not go to ChatGPT until this is fixed.</source>
+        <target>Le produit ne va pas dans ChatGPT tant que ce n'est pas corrigé.</target>
+      </trans-unit>
+      <trans-unit id="1b1c5db70de2385250231afc7860f25d">
+        <source>The product goes to ChatGPT, but it may show less often.</source>
+        <target>Le produit va dans ChatGPT, mais il peut s'afficher moins souvent.</target>
+      </trans-unit>
+      <trans-unit id="b6c8bf7ebf04c005666a7974e877cc6c">
+        <source>The shop accepts returns</source>
+        <target>La boutique accepte les retours</target>
+      </trans-unit>
+      <trans-unit id="c502a3f219f33991840beae281742680">
+        <source>This feed does not exist in this shop.</source>
+        <target>Ce flux n'existe pas dans cette boutique.</target>
+      </trans-unit>
+      <trans-unit id="b78a3223503896721cca1303f776159b">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="2790e7378a48503786625c035b8402ed">
+        <source>Title shortened to 150 characters</source>
+        <target>Titre raccourci à 150 caractères</target>
+      </trans-unit>
+      <trans-unit id="11a3bb446ef70fe8d84351727a181b2a">
+        <source>Turn the feed on</source>
+        <target>Activer le flux</target>
+      </trans-unit>
+      <trans-unit id="ebff25f4a366183d5235eaebe1969556">
+        <source>Uninstall the module? Its feeds, settings and files are removed. Feed addresses stop working, so ChatGPT stops getting your products.</source>
+        <target>Désinstaller le module ? Ses flux, paramètres et fichiers sont supprimés. Les adresses des flux cessent de fonctionner, ChatGPT ne reçoit donc plus vos produits.</target>
+      </trans-unit>
+      <trans-unit id="9258e257348c7e4f8c948d5ca16a35d5">
+        <source>Unknown action.</source>
+        <target>Action inconnue.</target>
+      </trans-unit>
+      <trans-unit id="b23b20cb76e51d95aa1f3fa2c7df97f6">
+        <source>Unknown assistant.</source>
+        <target>Assistant inconnu.</target>
+      </trans-unit>
+      <trans-unit id="c227ad77f168e7fd3e21583b324eddf4">
+        <source>Unsaved changes</source>
+        <target>Modifications non enregistrées</target>
+      </trans-unit>
+      <trans-unit id="b0f35ad77ae3a7ac7386149d5e492be4">
+        <source>Used for products without their own carriers, and for products that can go with it among others.</source>
+        <target>Utilisé pour les produits sans transporteurs propres et pour les produits qui peuvent être expédiés avec celui-ci parmi d'autres.</target>
+      </trans-unit>
+      <trans-unit id="f4ad223145e2ee7de8c5b202f528b399">
+        <source>Variables: {name}, {brand}, {reference}, {attributes}</source>
+        <target>Variables : {name}, {brand}, {reference}, {attributes}</target>
+      </trans-unit>
+      <trans-unit id="9b1153796d51e62ec980815c1595f417">
+        <source>Visibility in the shop</source>
+        <target>Visibilité dans la boutique</target>
+      </trans-unit>
+      <trans-unit id="0eaadb4fcb48a0a0ed7bc9868be9fbaa">
+        <source>Warning</source>
+        <target>Avertissement</target>
+      </trans-unit>
+      <trans-unit id="c1d9e75b9101e6e30742dab21b1a656a">
+        <source>What goes to the feed</source>
+        <target>Ce qui va dans le flux</target>
+      </trans-unit>
+      <trans-unit id="56abc507eda6d3226af192bf9b0e5d1f">
+        <source>What happens</source>
+        <target>Ce qui se passe</target>
+      </trans-unit>
+      <trans-unit id="4e97aeeaa8b15ca1180fcd1f3ac478d1">
+        <source>When</source>
+        <target>Quand</target>
+      </trans-unit>
+      <trans-unit id="5c5d0a2a4adc9cbd9aba03ea532f85fb">
+        <source>When off, they go to the feed as out of stock or on backorder.</source>
+        <target>Désactivé : ils vont dans le flux comme en rupture de stock ou en précommande.</target>
+      </trans-unit>
+      <trans-unit id="0b08bf28bb7067b5107e8c442f2a2ed5">
+        <source>Where it is shown</source>
+        <target>Où il est affiché</target>
+      </trans-unit>
+      <trans-unit id="106ac730dc4ccc61960a38e4e887c62c">
+        <source>With warnings</source>
+        <target>Avec avertissement</target>
+      </trans-unit>
+      <trans-unit id="8d1f598102be35ec240ed542434cff73">
+        <source>Without a shipping cost ChatGPT shows it as unknown, not free.</source>
+        <target>Sans frais de livraison, ChatGPT les affiche comme inconnus, et non gratuits.</target>
+      </trans-unit>
+      <trans-unit id="b01208da6fc904a0233790c6fc88006d">
+        <source>You check the products and the mapping, then turn the feed on.</source>
+        <target>Vous vérifiez les produits et la correspondance, puis vous activez le flux.</target>
+      </trans-unit>
+      <trans-unit id="1e75cc9e007b9f99565e09fe010c946b">
+        <source>You do not have permission to change this.</source>
+        <target>Vous n'avez pas l'autorisation de modifier ceci.</target>
+      </trans-unit>
+      <trans-unit id="88917d979258d8c15449e660cdd9bc12">
+        <source>You do not have permission to do this, or the page has expired. Reload the page and try again.</source>
+        <target>Vous n'avez pas l'autorisation d'effectuer cette action, ou la page a expiré. Rechargez la page et réessayez.</target>
+      </trans-unit>
+      <trans-unit id="b42cd3af71fc00ef268910709255320a">
+        <source>You do not have permission to view this.</source>
+        <target>Vous n'avez pas l'autorisation de voir ceci.</target>
+      </trans-unit>
+      <trans-unit id="399c9ca1dbeef5ecbe93c66c1a5a4e0c">
+        <source>You paste the feed address in ChatGPT Business Hub.</source>
+        <target>Vous collez l'adresse du flux dans ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="fe006dcf79eae4cbe0e515316f5554ff">
+        <source>Your product feeds for AI shopping assistants and what needs your attention.</source>
+        <target>Vos flux de produits pour les assistants d'achat IA et ce qui demande votre attention.</target>
+      </trans-unit>
+      <trans-unit id="b42d7e15a2907fd81fdc0098cf4e461c">
+        <source>Your products in ChatGPT shopping: what goes to the feed and how ChatGPT gets it.</source>
+        <target>Vos produits dans les achats ChatGPT : ce qui va dans le flux et comment ChatGPT le récupère.</target>
+      </trans-unit>
+      <trans-unit id="a181a603769c1f98ad927e7367c7aa51">
+        <source>all</source>
+        <target>tous</target>
+      </trans-unit>
+      <trans-unit id="d41235e0c251a5825ad8a95c87fde24c">
+        <source>brand from manufacturer</source>
+        <target>marque depuis le fabricant</target>
+      </trans-unit>
+      <trans-unit id="7ce6935e27ee99cb7d671ceb6872a706">
+        <source>brand from shop name</source>
+        <target>marque depuis le nom de la boutique</target>
+      </trans-unit>
+      <trans-unit id="b0b5ccb4a195a07fd3eed14affb8695f">
+        <source>categories</source>
+        <target>catégories</target>
+      </trans-unit>
+      <trans-unit id="f91b2829bf8603e358094e1dedb6f947">
+        <source>draft</source>
+        <target>brouillon</target>
+      </trans-unit>
+      <trans-unit id="d1cc652b86b9858fe78058511716e92f">
+        <source>except</source>
+        <target>sauf</target>
+      </trans-unit>
+      <trans-unit id="7c952ee703b624850bec4fadcb8bf0b8">
+        <source>in stock only</source>
+        <target>en stock uniquement</target>
+      </trans-unit>
+      <trans-unit id="077326568c4bb9ed153c12c171827a54">
+        <source>manufacturers</source>
+        <target>fabricants</target>
+      </trans-unit>
+      <trans-unit id="0dd95f6fc1b6576bdfe038274eb4110b">
+        <source>no GTIN</source>
+        <target>sans GTIN</target>
+      </trans-unit>
+      <trans-unit id="ec2f2f6fc4f10ce87fb735a25ce274b8">
+        <source>no filters</source>
+        <target>aucun filtre</target>
+      </trans-unit>
+      <trans-unit id="452b48830779bb9230e37e9a1d39ab7a">
+        <source>no returns</source>
+        <target>sans retours</target>
+      </trans-unit>
+      <trans-unit id="a7dc06e811c0bdec43d9e5d6dfa2eba4">
+        <source>no shipping cost</source>
+        <target>sans frais de livraison</target>
+      </trans-unit>
+      <trans-unit id="334c4a4c42fdb79d7ebc3e73b517e6f8">
+        <source>none</source>
+        <target>aucun</target>
+      </trans-unit>
+      <trans-unit id="fdba4746e8ed1ba8694393b0be6848c3">
+        <source>of %total%</source>
+        <target>sur %total%</target>
+      </trans-unit>
+      <trans-unit id="6299ba2cbd9661a5e3872b715521cd6a">
+        <source>only</source>
+        <target>uniquement</target>
+      </trans-unit>
+      <trans-unit id="319f2b00718d59ae354726e5b3cf0985">
+        <source>returns %days% days</source>
+        <target>retour %days% jours</target>
+      </trans-unit>
+      <trans-unit id="471f0aac27f64388f0239856dbe50324">
+        <source>shipping from carriers</source>
+        <target>livraison selon les transporteurs</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

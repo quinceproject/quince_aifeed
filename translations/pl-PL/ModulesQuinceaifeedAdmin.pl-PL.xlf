@@ -732,7 +732,7 @@
       </trans-unit>
       <trans-unit id="8092fc81e5c5316cb05b5957f4e82406">
         <source>Recommended: every %count% hours</source>
-        <target>Zalecane: co %count% godz.</target>
+        <target>Co %count% godz. (zalecane)</target>
       </trans-unit>
       <trans-unit id="f5e600165c4c0c22c257372f3da28e1b">
         <source>Recommended: every hour</source>

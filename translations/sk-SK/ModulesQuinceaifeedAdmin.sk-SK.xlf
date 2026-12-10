@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="ModulesQuinceaifeedAdmin" source-language="en-US" target-language="sk-SK" datatype="plaintext">
+    <body>
+      <trans-unit id="11a04f2ef1ac1a8e028696bbc7c8ded0">
+        <source>%count% categories</source>
+        <target>kategórie (%count%)</target>
+      </trans-unit>
+      <trans-unit id="957d6f20c8dfbec0c2483c0b6ebe460c">
+        <source>%count% category</source>
+        <target>kategórie: %count%</target>
+      </trans-unit>
+      <trans-unit id="81ab5ca200a88e516528378f490b7b19">
+        <source>%count% excluded</source>
+        <target>vylúčené (%count%)</target>
+      </trans-unit>
+      <trans-unit id="281545d7a113e22b76e9913c18d29fff">
+        <source>%count% excluded product</source>
+        <target>vylúčené produkty: %count%</target>
+      </trans-unit>
+      <trans-unit id="f193fc154de5d5482fe06a41eef5b166">
+        <source>%count% excluded products</source>
+        <target>Vylúčené produkty: %count%</target>
+      </trans-unit>
+      <trans-unit id="99864c7a36f3d900bd6396b72457299b">
+        <source>%count% hour</source>
+        <target>hodiny (%count%)</target>
+      </trans-unit>
+      <trans-unit id="47f57f11b9787b2a094e21ae7a720e44">
+        <source>%count% hours</source>
+        <target>%count% hod.</target>
+      </trans-unit>
+      <trans-unit id="3c03af11447e6a42aaea09d893fb118a">
+        <source>%count% in feed</source>
+        <target>Vo feede: %count%</target>
+      </trans-unit>
+      <trans-unit id="923251b9095bd945c5ad4ee46ca0df65">
+        <source>%count% manufacturer</source>
+        <target>výrobcovia: %count%</target>
+      </trans-unit>
+      <trans-unit id="e404da8bc8758044e7c8d03e10818dcf">
+        <source>%count% manufacturers</source>
+        <target>výrobcovia (%count%)</target>
+      </trans-unit>
+      <trans-unit id="e552c8d06e5c94f683de76ac6e48dd90">
+        <source>%count% of %total% products</source>
+        <target>%count% z %total% produktov</target>
+      </trans-unit>
+      <trans-unit id="ee1c9ea61c04ddfad47f47cd72c3f643">
+        <source>%count% product</source>
+        <target>produkty (%count%)</target>
+      </trans-unit>
+      <trans-unit id="78de86a20eb025cb0250bb9ae048678b">
+        <source>%count% products</source>
+        <target>Počet produktov: %count%</target>
+      </trans-unit>
+      <trans-unit id="bcd72cf8c13424e4dc316a8fdb1d334b">
+        <source>%count% products cannot go to ChatGPT.</source>
+        <target>Produkty, ktoré sa nemôžu dostať do ChatGPT: %count%.</target>
+      </trans-unit>
+      <trans-unit id="065535bdda4573cb22e480b016a4a25b">
+        <source>%count% selected</source>
+        <target>označené (%count%)</target>
+      </trans-unit>
+      <trans-unit id="ed2d826fb50d5c81e4a315757e52c0e1">
+        <source>%from%–%to% of %total%</source>
+        <target>%from%–%to% z %total%</target>
+      </trans-unit>
+      <trans-unit id="dfa3c5b44d604ec3f53630cad3a3594e">
+        <source>%in% in feed, %rejected% rejected, %seconds% s</source>
+        <target>Vo feede: %in%, zamietnuté: %rejected%, %seconds% s</target>
+      </trans-unit>
+      <trans-unit id="06380edadda7457e668481b13a2b1045">
+        <source>%seconds% s</source>
+        <target>%seconds% s</target>
+      </trans-unit>
+      <trans-unit id="e27544b9e9e9eaed00402728c646ccea">
+        <source>A feed for this country, language and currency already exists. Change one of them.</source>
+        <target>Feed pre túto krajinu, jazyk a menu už existuje. Zmeňte jedno z nich.</target>
+      </trans-unit>
+      <trans-unit id="4d3d769b812b6faa6b76e1a8abaece2d">
+        <source>Active</source>
+        <target>Aktívny</target>
+      </trans-unit>
+      <trans-unit id="2143f8cb66482342b35208bdc3fd949c">
+        <source>Active filters</source>
+        <target>Aktívne filtre</target>
+      </trans-unit>
+      <trans-unit id="8e572f3b6fefc6873c1abbfe421e6f65">
+        <source>Add feed</source>
+        <target>Pridať feed</target>
+      </trans-unit>
+      <trans-unit id="b1c94ca2fbc3e78fc30069c8d0f01680">
+        <source>All</source>
+        <target>Všetky</target>
+      </trans-unit>
+      <trans-unit id="2d7d860c5dcec1aecdb4a28c6247855b">
+        <source>All changes saved</source>
+        <target>Všetky zmeny sú uložené</target>
+      </trans-unit>
+      <trans-unit id="1fc76e7ab91761085afdeb4250172dcf">
+        <source>All except %count%</source>
+        <target>Všetky okrem %count%</target>
+      </trans-unit>
+      <trans-unit id="1cd227d33c31da71a9668d0cf7afd9ad">
+        <source>All except selected</source>
+        <target>Všetky okrem označených</target>
+      </trans-unit>
+      <trans-unit id="9b1363da9503dbd4142c0274a88e8d4b">
+        <source>Assistant</source>
+        <target>Asistent</target>
+      </trans-unit>
+      <trans-unit id="faeaec9eda6bc4c8cb6e1a9156a858be">
+        <source>Availability</source>
+        <target>Dostupnosť</target>
+      </trans-unit>
+      <trans-unit id="80b0853dfe511890175654c21a11adc7">
+        <source>Back in the feed. The change reaches ChatGPT with the next build.</source>
+        <target>Vrátené do feedu. Zmena sa do ChatGPT dostane pri najbližšom zostavení.</target>
+      </trans-unit>
+      <trans-unit id="ba7350aa2142050b069ede33c0ff53ff">
+        <source>Back to feed</source>
+        <target>Vrátiť do feedu</target>
+      </trans-unit>
+      <trans-unit id="a0720aea928d6cbeab46550ad311184b">
+        <source>Both, combined</source>
+        <target>Obe, spojené</target>
+      </trans-unit>
+      <trans-unit id="1be6f9eb563f3bf85c78b4219bf09de9">
+        <source>Brand</source>
+        <target>Značka</target>
+      </trans-unit>
+      <trans-unit id="6541d4747bf6dca13654093de07f15f3">
+        <source>Brand is required. Without it the product does not go to ChatGPT.</source>
+        <target>Značka je povinná. Bez nej sa produkt do ChatGPT nedostane.</target>
+      </trans-unit>
+      <trans-unit id="d4b855f96b0dcd9e5fc3e5171527e9c0">
+        <source>Build now</source>
+        <target>Zostaviť teraz</target>
+      </trans-unit>
+      <trans-unit id="15aaf053fcba8aa466d072af7c3757c6">
+        <source>Build stopped</source>
+        <target>Zostavovanie zastavené</target>
+      </trans-unit>
+      <trans-unit id="efa1377fbbcd6a021cf110ad5906b264">
+        <source>Build the file and turn on</source>
+        <target>Zostaviť súbor a zapnúť</target>
+      </trans-unit>
+      <trans-unit id="f57ba9d4a1f59ecd4d0be67ca9b285dd">
+        <source>Build the file first.</source>
+        <target>Najprv zostavte súbor.</target>
+      </trans-unit>
+      <trans-unit id="1274595b70179cf7b766c9ae90e5e4a6">
+        <source>Build the file to check every product.</source>
+        <target>Zostavte súbor, aby sa skontroloval každý produkt.</target>
+      </trans-unit>
+      <trans-unit id="96ab7f22049df4cdb022feac4155f133">
+        <source>Building… %done% of %total% products</source>
+        <target>Zostavovanie… %done% z %total% produktov</target>
+      </trans-unit>
+      <trans-unit id="c6c3220cbd514a2c5a69b56b711f4629">
+        <source>Building… %done% of %total% products. ChatGPT reads the previous file until this one is ready.</source>
+        <target>Zostavovanie… %done% z %total% produktov. Kým sa nedokončí, ChatGPT číta predchádzajúci súbor.</target>
+      </trans-unit>
+      <trans-unit id="2d9f7fa495972ca9d3c905d6546a2a2b">
+        <source>Built</source>
+        <target>Zostavený</target>
+      </trans-unit>
+      <trans-unit id="6804ca4b65aa9fda8ea07d021b4d9c9c">
+        <source>Built by cron</source>
+        <target>Zostavený cronom</target>
+      </trans-unit>
+      <trans-unit id="7830bf29709c04a351f4cf8c523e64bf">
+        <source>Built from the panel</source>
+        <target>Zostavený z panela</target>
+      </trans-unit>
+      <trans-unit id="e35fdfbc3c2b834158eb5c470cac8d95">
+        <source>CMS page: %name%</source>
+        <target>Stránka CMS: %name%</target>
+      </trans-unit>
+      <trans-unit id="ea4788705e6873b424c65e91c2846b19">
+        <source>Cancel</source>
+        <target>Zrušiť</target>
+      </trans-unit>
+      <trans-unit id="96c7d7f87187cc14ead1f887407d0edc">
+        <source>Catalog only</source>
+        <target>Iba katalóg</target>
+      </trans-unit>
+      <trans-unit id="af1b98adf7f686b84cd0b443e022b7a0">
+        <source>Categories</source>
+        <target>Kategórie</target>
+      </trans-unit>
+      <trans-unit id="62239e6c0f995ae1fdc00d18b7905eac">
+        <source>ChatGPT</source>
+        <target>ChatGPT</target>
+      </trans-unit>
+      <trans-unit id="48a4704bf2761f4fdb2704d23020c03e">
+        <source>ChatGPT accepts JPEG and PNG images.</source>
+        <target>ChatGPT prijíma obrázky JPEG a PNG.</target>
+      </trans-unit>
+      <trans-unit id="1614780cafedd003d970b26d7be7820b">
+        <source>ChatGPT downloads the feed from this address.</source>
+        <target>ChatGPT sťahuje feed z tejto adresy.</target>
+      </trans-unit>
+      <trans-unit id="bb9187533e8c78d250174ee4b0d033d3">
+        <source>ChatGPT shows up to 150 characters of the title. Longer titles are shortened.</source>
+        <target>ChatGPT zobrazuje najviac 150 znakov názvu. Dlhšie názvy sa skracujú.</target>
+      </trans-unit>
+      <trans-unit id="37caad81ff3a27beb677dadca5bc8e73">
+        <source>Cheapest available</source>
+        <target>Najlacnejší dostupný</target>
+      </trans-unit>
+      <trans-unit id="060bf2d587991d8f090a1309b285291c">
+        <source>Check</source>
+        <target>Kontrola</target>
+      </trans-unit>
+      <trans-unit id="cfba0a4a69a4cfb046242cf25606a74d">
+        <source>Check mapping</source>
+        <target>Skontrolovať mapovanie</target>
+      </trans-unit>
+      <trans-unit id="8e59f11c844f68de75f1caa00dbb05a9">
+        <source>Check these before you turn the feed on. You can change all of them later as well.</source>
+        <target>Skontrolujte to pred zapnutím feedu. Všetko môžete zmeniť aj neskôr.</target>
+      </trans-unit>
+      <trans-unit id="d74216eb95bf3a00360ff2476792cd7c">
+        <source>Choose a country, language and currency that are active in the shop.</source>
+        <target>Vyberte krajinu, jazyk a menu, ktoré sú v obchode aktívne.</target>
+      </trans-unit>
+      <trans-unit id="55b9a5e9f639793b29c74717fa9707ce">
+        <source>Choose a hosted URL as the delivery method and paste the feed address.</source>
+        <target>Ako spôsob doručenia vyberte adresu URL (hosted URL) a vložte adresu feedu.</target>
+      </trans-unit>
+      <trans-unit id="5687df66b51898704f50aec663ef5021">
+        <source>Choose a shop first.</source>
+        <target>Najprv vyberte obchod.</target>
+      </trans-unit>
+      <trans-unit id="0a1ee1562080652f3ac1c804cb898e9c">
+        <source>Choose a shop to see this screen. Use the shop selector at the top of PrestaShop: every shop has its own feeds.</source>
+        <target>Vyberte obchod, aby sa zobrazila táto obrazovka. Použite prepínač obchodov v hornej časti PrestaShopu: každý obchod má vlastné feedy.</target>
+      </trans-unit>
+      <trans-unit id="6a545961b17a7789f4944bee6e6079cf">
+        <source>Choose the same country and currency as this feed: %country%, %currency%.</source>
+        <target>Vyberte rovnakú krajinu a menu ako v tomto feede: %country%, %currency%.</target>
+      </trans-unit>
+      <trans-unit id="3f5748180b97670c76864cc800c2b895">
+        <source>Choose which products go to the feed</source>
+        <target>Vyberte produkty, ktoré sa dostanú do feedu</target>
+      </trans-unit>
+      <trans-unit id="a588b1abc58b8b758c4b34b69b9e10bb">
+        <source>Copied</source>
+        <target>Skopírované</target>
+      </trans-unit>
+      <trans-unit id="5fb63579fc981698f97d55bfecb213ea">
+        <source>Copy</source>
+        <target>Kopírovať</target>
+      </trans-unit>
+      <trans-unit id="ab6843401b4efaada0506ff08ae3f18d">
+        <source>Could not copy. Select the text and copy it manually.</source>
+        <target>Kopírovanie sa nepodarilo. Označte text a skopírujte ho ručne.</target>
+      </trans-unit>
+      <trans-unit id="59716c97497eb9694541f7c3d37b1a4d">
+        <source>Country</source>
+        <target>Krajina</target>
+      </trans-unit>
+      <trans-unit id="9a85fd707716c01c8a1633ca3bec694d">
+        <source>Create a new address? The current one stops working at once and ChatGPT cannot fetch the feed until you paste the new one in Business Hub.</source>
+        <target>Vytvoriť novú adresu? Súčasná prestane okamžite fungovať a ChatGPT nestiahne feed, kým novú nevložíte do Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="4cfc803be57ed7af596b4ee1c93c07b4">
+        <source>Create draft feed</source>
+        <target>Vytvoriť koncept feedu</target>
+      </trans-unit>
+      <trans-unit id="5144a9adfce5a7d475bb8194a4a310a5">
+        <source>Create new address</source>
+        <target>Vytvoriť novú adresu</target>
+      </trans-unit>
+      <trans-unit id="1b793db6c00482d633b29701c7bcb08c">
+        <source>Cron</source>
+        <target>Cron</target>
+      </trans-unit>
+      <trans-unit id="ae175ea7bb9516d66bbd697e498d5396">
+        <source>Cron job</source>
+        <target>Úloha cron</target>
+      </trans-unit>
+      <trans-unit id="386c339d37e737a436499d423a77df0c">
+        <source>Currency</source>
+        <target>Mena</target>
+      </trans-unit>
+      <trans-unit id="453285b6165384fcfca5515cd1702815">
+        <source>Data for ChatGPT</source>
+        <target>Údaje pre ChatGPT</target>
+      </trans-unit>
+      <trans-unit id="e49638633378d3c21dd1c395b1920aab">
+        <source>Days to return</source>
+        <target>Dni na vrátenie</target>
+      </trans-unit>
+      <trans-unit id="bff13ed1cd5b83b03f024f1eb6524337">
+        <source>Default carrier</source>
+        <target>Predvolený dopravca</target>
+      </trans-unit>
+      <trans-unit id="08cc15976b73872cf905e62d42379fb5">
+        <source>Description from</source>
+        <target>Popis z</target>
+      </trans-unit>
+      <trans-unit id="8579bc1756aa48ad9eb26f755aaeae29">
+        <source>Description shortened to 5,000 characters</source>
+        <target>Popis skrátený na 5 000 znakov</target>
+      </trans-unit>
+      <trans-unit id="0391890682374aba57d5683c01c7bffc">
+        <source>Do not send</source>
+        <target>Neposielať</target>
+      </trans-unit>
+      <trans-unit id="d5ef96e383d376beeec28da7acfea516">
+        <source>Download file</source>
+        <target>Stiahnuť súbor</target>
+      </trans-unit>
+      <trans-unit id="f03ab16cd58372c77ba45a3d9a5a1cb9">
+        <source>Draft</source>
+        <target>Koncept</target>
+      </trans-unit>
+      <trans-unit id="4b3e9f31a27a2f1485b9a507191962bb">
+        <source>Each combination separately</source>
+        <target>Každá kombinácia samostatne</target>
+      </trans-unit>
+      <trans-unit id="38dcfe97230f5eee7bf911f3b56f955a">
+        <source>Edit product</source>
+        <target>Upraviť produkt</target>
+      </trans-unit>
+      <trans-unit id="8603079e8c92169985dde29a35b24506">
+        <source>Enter the seller name.</source>
+        <target>Zadajte názov predajcu.</target>
+      </trans-unit>
+      <trans-unit id="902b0d55fddef6f8d651fe1035b7d4bd">
+        <source>Error</source>
+        <target>Chyba</target>
+      </trans-unit>
+      <trans-unit id="a4ecfc70574394990cf17bd83df499f7">
+        <source>Event</source>
+        <target>Udalosť</target>
+      </trans-unit>
+      <trans-unit id="13787cfb1a15ae6690a29d3895c54de9">
+        <source>Everywhere</source>
+        <target>Všade</target>
+      </trans-unit>
+      <trans-unit id="843f2812f595e7ec7c5036e89fde02d6">
+        <source>Exclude</source>
+        <target>Vylúčiť</target>
+      </trans-unit>
+      <trans-unit id="002834942df497b58ab93ffc6ce141e4">
+        <source>Exclude from feed</source>
+        <target>Vylúčiť z feedu</target>
+      </trans-unit>
+      <trans-unit id="122180683375b33fd7171ebba4660f80">
+        <source>Excluded</source>
+        <target>Vylúčené</target>
+      </trans-unit>
+      <trans-unit id="054077d9eb50148534a38fa9d6316dd3">
+        <source>Excluded from the feed. The change reaches ChatGPT with the next build.</source>
+        <target>Vylúčené z feedu. Zmena sa do ChatGPT dostane pri najbližšom zostavení.</target>
+      </trans-unit>
+      <trans-unit id="e8a9f88da7fb7fb5ffc20ed0958f21a8">
+        <source>Excluded products</source>
+        <target>Vylúčené produkty</target>
+      </trans-unit>
+      <trans-unit id="a80425472d94ae02c836da5b6f205b7b">
+        <source>Feed</source>
+        <target>Feed</target>
+      </trans-unit>
+      <trans-unit id="c5b2588e2f02e22777091f8a3f947e24">
+        <source>Feed address</source>
+        <target>Adresa feedu</target>
+      </trans-unit>
+      <trans-unit id="bf896abb578d89e1b0406965f4e4ffaf">
+        <source>Fetched by OpenAI</source>
+        <target>Stiahnutý spoločnosťou OpenAI</target>
+      </trans-unit>
+      <trans-unit id="1bd7f72decec9fb5b51a58447b152d38">
+        <source>File format</source>
+        <target>Formát súboru</target>
+      </trans-unit>
+      <trans-unit id="e7c3a6d956b81964fb1cd7f126fd0bbc">
+        <source>File sent, %size% KB</source>
+        <target>Súbor odoslaný, %size% KB</target>
+      </trans-unit>
+      <trans-unit id="4c835b5cc24030fcda1c96d1b41a21be">
+        <source>Filters and mapping are copied once. After that the feeds are independent.</source>
+        <target>Filtre a mapovanie sa skopírujú raz. Potom sú feedy navzájom nezávislé.</target>
+      </trans-unit>
+      <trans-unit id="ad8ee458f29819f5b988423d027df3a5">
+        <source>Format changed. Build the feed to create the file in the new format.</source>
+        <target>Formát bol zmenený. Zostavte feed, aby vznikol súbor v novom formáte.</target>
+      </trans-unit>
+      <trans-unit id="703c081c26ed52038e5a166544310e4d">
+        <source>From carriers</source>
+        <target>Od dopravcov</target>
+      </trans-unit>
+      <trans-unit id="8c0c3d9b4e5384a6d224c10b0ad183c2">
+        <source>Full description</source>
+        <target>Úplný popis</target>
+      </trans-unit>
+      <trans-unit id="13b88f386f45cd796394b0312e8df56c">
+        <source>GTIN</source>
+        <target>GTIN</target>
+      </trans-unit>
+      <trans-unit id="c6af8249ab50e0d9c866065d99ed07c0">
+        <source>GTIN from %source%</source>
+        <target>GTIN z %source%</target>
+      </trans-unit>
+      <trans-unit id="5c5f06440fcb85cd5c8cfafe32e34b78">
+        <source>Generated</source>
+        <target>Zostavený</target>
+      </trans-unit>
+      <trans-unit id="4d0f98578ddd1db2b9bea9e5cf5603d1">
+        <source>Go to Overview</source>
+        <target>Prejsť na Prehľad</target>
+      </trans-unit>
+      <trans-unit id="75d6ef0799794ec02e7172ba25f39494">
+        <source>How to add it in ChatGPT</source>
+        <target>Ako ho pridať v ChatGPT</target>
+      </trans-unit>
+      <trans-unit id="b718adec73e04ce3ec720dd11a06a308">
+        <source>ID</source>
+        <target>ID</target>
+      </trans-unit>
+      <trans-unit id="e2da36de4fe1aaf514aaef4ecca2c8ec">
+        <source>Identifiers</source>
+        <target>Identifikátory</target>
+      </trans-unit>
+      <trans-unit id="06a4817321cb6eb28f31fc0e01cd6f41">
+        <source>Image is not JPEG or PNG</source>
+        <target>Obrázok nie je vo formáte JPEG ani PNG</target>
+      </trans-unit>
+      <trans-unit id="c8b67271027c00996a585be47a0c0967">
+        <source>Image size</source>
+        <target>Veľkosť obrázka</target>
+      </trans-unit>
+      <trans-unit id="5c80a32d717b1822ebe71ecaddea9863">
+        <source>Images and variants</source>
+        <target>Obrázky a varianty</target>
+      </trans-unit>
+      <trans-unit id="6a1bce563c36ecdd7b50312f20054aff">
+        <source>In ChatGPT Business Hub open Products and choose upload.</source>
+        <target>V ChatGPT Business Hub otvorte Produkty a vyberte nahrávanie.</target>
+      </trans-unit>
+      <trans-unit id="648cf434d273d7b904c1681549f944ea">
+        <source>In feed</source>
+        <target>Vo feede</target>
+      </trans-unit>
+      <trans-unit id="5a871217452fa0e765ff56d3498daf11">
+        <source>In stock only (min. %count%)</source>
+        <target>Iba skladom (min. %count%)</target>
+      </trans-unit>
+      <trans-unit id="40d0160b971ecb70c77a03f55bef445f">
+        <source>Invalid GTIN, not sent</source>
+        <target>Neplatný GTIN, neodoslaný</target>
+      </trans-unit>
+      <trans-unit id="b8784be7de66d980a9cb63f40c718925">
+        <source>Invalid security token, please reload the page and try again.</source>
+        <target>Neplatný bezpečnostný token. Obnovte stránku a skúste to znova.</target>
+      </trans-unit>
+      <trans-unit id="642facf67e0ad311eee88b3ab8381590">
+        <source>Issue</source>
+        <target>Problém</target>
+      </trans-unit>
+      <trans-unit id="80b768b15c3693e345a436b9dc0ea36f">
+        <source>Issues</source>
+        <target>Problémy</target>
+      </trans-unit>
+      <trans-unit id="0740c98b63c78442aad2eb2bb3f2eb80">
+        <source>Item ID</source>
+        <target>ID položky</target>
+      </trans-unit>
+      <trans-unit id="4994a8ffeba4ac3140beb89e8d41f174">
+        <source>Language</source>
+        <target>Jazyk</target>
+      </trans-unit>
+      <trans-unit id="578d6ab7ff99fbdd76f561e384a8de43">
+        <source>Last fetched by OpenAI</source>
+        <target>Naposledy stiahnuté spoločnosťou OpenAI</target>
+      </trans-unit>
+      <trans-unit id="c318b230bb485d7c4f2bdec93d58e4f5">
+        <source>Last run</source>
+        <target>Posledné spustenie</target>
+      </trans-unit>
+      <trans-unit id="ce0be71e33226e4c1db2bcea5959f16b">
+        <source>Log</source>
+        <target>Denník</target>
+      </trans-unit>
+      <trans-unit id="294598238a4d88a9920c7e6fba9bb843">
+        <source>MPN</source>
+        <target>MPN</target>
+      </trans-unit>
+      <trans-unit id="054bb02ae11a3f15119968bbae0a3f85">
+        <source>MPN field</source>
+        <target>Pole MPN</target>
+      </trans-unit>
+      <trans-unit id="c0bd7654d5b278e65f21cf4e9153fdb4">
+        <source>Manufacturer</source>
+        <target>Výrobca</target>
+      </trans-unit>
+      <trans-unit id="2377be3c2ad9b435ba277a73f0f1ca76">
+        <source>Manufacturers</source>
+        <target>Výrobcovia</target>
+      </trans-unit>
+      <trans-unit id="0014f8b96d996135614c21355a053994">
+        <source>Mapping</source>
+        <target>Mapovanie</target>
+      </trans-unit>
+      <trans-unit id="f6f474190879b42d1c0a5dd9d257ded7">
+        <source>Minimum stock</source>
+        <target>Minimálny stav skladu</target>
+      </trans-unit>
+      <trans-unit id="f473b0173c6b94a99db2c5355c2974df">
+        <source>Most common issues</source>
+        <target>Najčastejšie problémy</target>
+      </trans-unit>
+      <trans-unit id="df39efd2690bbb61bbd85af3f2687e57">
+        <source>Most often: %issue%.</source>
+        <target>Najčastejšie: %issue%.</target>
+      </trans-unit>
+      <trans-unit id="a11476222986b3044c5f817edd53e3ae">
+        <source>Name, SKU, EAN…</source>
+        <target>Názov, kód, EAN…</target>
+      </trans-unit>
+      <trans-unit id="6e7b34fa59e1bd229b207892956dc41c">
+        <source>Never</source>
+        <target>Nikdy</target>
+      </trans-unit>
+      <trans-unit id="393d8c6bc7a04264bd9523dc8c92b818">
+        <source>New address</source>
+        <target>Nová adresa</target>
+      </trans-unit>
+      <trans-unit id="a69e32573c849adf11d494742d50320b">
+        <source>New address created. Paste it in ChatGPT Business Hub.</source>
+        <target>Nová adresa je pripravená. Vložte ju do ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="542169c8fa737777641d0be5931d3621">
+        <source>New feed</source>
+        <target>Nový feed</target>
+      </trans-unit>
+      <trans-unit id="374bea6cf8bd1e8fd64570b629cc6562">
+        <source>Next page</source>
+        <target>Ďalšia strana</target>
+      </trans-unit>
+      <trans-unit id="8d04916b4504b95e7b6fb574968d9f09">
+        <source>Next run</source>
+        <target>Ďalšie spustenie</target>
+      </trans-unit>
+      <trans-unit id="b342e1336f891e8fc384c6473a2944a6">
+        <source>No GTIN</source>
+        <target>Chýba GTIN</target>
+      </trans-unit>
+      <trans-unit id="8e41eae149ff3fa38cc9c4fde945f2c3">
+        <source>No brand</source>
+        <target>Chýba značka</target>
+      </trans-unit>
+      <trans-unit id="2c558cc28db07008978d9dd75f8d5e4e">
+        <source>No build in progress.</source>
+        <target>Neprebieha žiadne zostavovanie.</target>
+      </trans-unit>
+      <trans-unit id="3751f458343c4e1fb52d8bcaf1ee0416">
+        <source>No connection to the shop. Check your network and try again.</source>
+        <target>Žiadne spojenie s obchodom. Skontrolujte sieť a skúste to znova.</target>
+      </trans-unit>
+      <trans-unit id="9b7ccbda7073f6ae470fbad435accb8f">
+        <source>No description</source>
+        <target>Chýba popis</target>
+      </trans-unit>
+      <trans-unit id="5caf74c841b062ec0fd49267963664c2">
+        <source>No feeds yet. Add the first one to show your products in ChatGPT.</source>
+        <target>Zatiaľ tu nie sú žiadne feedy. Pridajte prvý, aby sa vaše produkty zobrazovali v ChatGPT.</target>
+      </trans-unit>
+      <trans-unit id="9dd7104e68d1b5f994264b9387c9d271">
+        <source>No image</source>
+        <target>Chýba obrázok</target>
+      </trans-unit>
+      <trans-unit id="bf6b17114874a82603d3de35a243d798">
+        <source>No products match these filters.</source>
+        <target>Týmto filtrom nezodpovedá žiadny produkt.</target>
+      </trans-unit>
+      <trans-unit id="e5674b377202371aace128562065bddd">
+        <source>No shipping cost</source>
+        <target>Chýbajú náklady na dopravu</target>
+      </trans-unit>
+      <trans-unit id="b024381f0498329c791a3991c10660af">
+        <source>No title</source>
+        <target>Chýba názov</target>
+      </trans-unit>
+      <trans-unit id="983e45d9f14c8e4b92b207877e7cabb0">
+        <source>None.</source>
+        <target>Žiadne.</target>
+      </trans-unit>
+      <trans-unit id="237bc627c2bececad368867a4fe2bc08">
+        <source>None. Every active product is included.</source>
+        <target>Žiadne. Zahrnutý je každý aktívny produkt.</target>
+      </trans-unit>
+      <trans-unit id="989bd2aa0c525c961f84f0e63b8c9f9d">
+        <source>None. Issues appear here after the first build.</source>
+        <target>Žiadne. Problémy sa tu zobrazia po prvom zostavení.</target>
+      </trans-unit>
+      <trans-unit id="cd219541bd290936b62cff1d189fa07c">
+        <source>None. You can also exclude products from the Products tab.</source>
+        <target>Žiadne. Produkty môžete vylúčiť aj na karte Produkty.</target>
+      </trans-unit>
+      <trans-unit id="cd230a246b6bba3c3652d5b15b86b2ea">
+        <source>Not in the feed.</source>
+        <target>Nie je vo feede.</target>
+      </trans-unit>
+      <trans-unit id="6b0b3a8d3756f7020a0c08b209d5c01b">
+        <source>Not set up</source>
+        <target>Nenastavený</target>
+      </trans-unit>
+      <trans-unit id="9d76aca60838d896fb7754d4a890eb9d">
+        <source>Not yet</source>
+        <target>Ešte nie</target>
+      </trans-unit>
+      <trans-unit id="3dc32d3c909d91a65301a8cc9abcc270">
+        <source>Nothing yet. Builds and fetches by OpenAI appear here.</source>
+        <target>Zatiaľ prázdne. Tu sa zobrazia zostavenia a stiahnutia spoločnosťou OpenAI.</target>
+      </trans-unit>
+      <trans-unit id="e56fc964976b3770a35b2d6fb4b78224">
+        <source>Nowhere</source>
+        <target>Nikde</target>
+      </trans-unit>
+      <trans-unit id="e0aa021e21dddbd6d8cecec71e9cf564">
+        <source>OK</source>
+        <target>OK</target>
+      </trans-unit>
+      <trans-unit id="729a87054dce75e7fa8b982dd6876110">
+        <source>One feed per country, language and currency. Use the same country and currency you chose in ChatGPT Business Hub.</source>
+        <target>Jeden feed na krajinu, jazyk a menu. Použite rovnakú krajinu a menu, ako ste vybrali v ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="c4a35e3c3d30ae31da7b7a6b03bd353b">
+        <source>One item per product</source>
+        <target>Jedna položka na produkt</target>
+      </trans-unit>
+      <trans-unit id="a8821aa267d9f7b4f5de4d3e07e73346">
+        <source>Only %count% selected</source>
+        <target>Iba označené: %count%</target>
+      </trans-unit>
+      <trans-unit id="b45855b541241445545851e9946470cf">
+        <source>Only selected</source>
+        <target>Iba označené</target>
+      </trans-unit>
+      <trans-unit id="2198f317c2988ff331c00f5ce7c0adbe">
+        <source>Only this format is built. After a change, the next build uses the new format.</source>
+        <target>Zostavuje sa iba tento formát. Po zmene použije ďalšie zostavenie nový formát.</target>
+      </trans-unit>
+      <trans-unit id="9c390edd794130a94e65d22270e03002">
+        <source>Only this format is built. You can change it later; the feed address stays the same.</source>
+        <target>Zostavuje sa iba tento formát. Neskôr ho môžete zmeniť, adresa feedu zostane rovnaká.</target>
+      </trans-unit>
+      <trans-unit id="3b878279a04dc47d60932cb294d96259">
+        <source>Overview</source>
+        <target>Prehľad</target>
+      </trans-unit>
+      <trans-unit id="105b296a83f9c105355403f3332af50f">
+        <source>Pause</source>
+        <target>Pozastaviť</target>
+      </trans-unit>
+      <trans-unit id="e99180abf47a8b3a856e0bcb2656990a">
+        <source>Paused</source>
+        <target>Pozastavený</target>
+      </trans-unit>
+      <trans-unit id="16ded2dc32322d80ce2362a47f4d7ef4">
+        <source>Previous page</source>
+        <target>Predchádzajúca strana</target>
+      </trans-unit>
+      <trans-unit id="8da2ac25ecf1bab71947cf491dd4ecff">
+        <source>Price is zero</source>
+        <target>Cena je nulová</target>
+      </trans-unit>
+      <trans-unit id="e16dd6e118732c5d1586d6aba0b62f3a">
+        <source>Prices</source>
+        <target>Ceny</target>
+      </trans-unit>
+      <trans-unit id="f12caa8cfce87414f714d6cafacb9b60">
+        <source>Prices include tax</source>
+        <target>Ceny s daňou</target>
+      </trans-unit>
+      <trans-unit id="56c34c6410dd45c5cec44149ad0ce037">
+        <source>Privacy policy</source>
+        <target>Zásady ochrany osobných údajov</target>
+      </trans-unit>
+      <trans-unit id="deb10517653c255364175796ace3553f">
+        <source>Product</source>
+        <target>Produkt</target>
+      </trans-unit>
+      <trans-unit id="97f08a40f22a625d0cbfe03db3349108">
+        <source>Product ID</source>
+        <target>ID produktu</target>
+      </trans-unit>
+      <trans-unit id="36a6cd61e07149443eeb2383b5195164">
+        <source>Product feeds for AI shopping assistants. Starts with ChatGPT: the module builds the feed and serves it at an address you paste in ChatGPT Business Hub.</source>
+        <target>Produktové feedy pre nákupných asistentov AI. Začína sa ChatGPT: modul zostaví feed a sprístupní ho na adrese, ktorú vložíte do ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="068f80c7519d0528fb08e82137a72131">
+        <source>Products</source>
+        <target>Produkty</target>
+      </trans-unit>
+      <trans-unit id="c7775eeb403e783921c9e7b3ef00d4dc">
+        <source>Products are checked while the file is built. Build the feed on the Overview tab.</source>
+        <target>Produkty sa kontrolujú pri zostavovaní súboru. Feed zostavíte na karte Prehľad.</target>
+      </trans-unit>
+      <trans-unit id="a1bde5cf3120923b8b326c1633efa5b6">
+        <source>Products checked by the module before the file is built.</source>
+        <target>Produkty, ktoré modul kontroluje pred zostavením súboru.</target>
+      </trans-unit>
+      <trans-unit id="d6a593d0e0d9992f5c96a20a61c8fd84">
+        <source>Products in this feed</source>
+        <target>Produkty v tomto feede</target>
+      </trans-unit>
+      <trans-unit id="101ca77dec0df7d2f721467aef2a03d8">
+        <source>Products with combinations</source>
+        <target>Produkty s kombináciami</target>
+      </trans-unit>
+      <trans-unit id="8c385a45392c51ce08926be04aad2b86">
+        <source>Products with warnings go to the feed. Rejected products wait until they are fixed.</source>
+        <target>Produkty s upozornením sa do feedu dostanú. Zamietnuté čakajú na opravu.</target>
+      </trans-unit>
+      <trans-unit id="69dce215747a644dc97b2ca7939598b3">
+        <source>Quince AI Feed</source>
+        <target>Quince AI Feed</target>
+      </trans-unit>
+      <trans-unit id="e7d31fc0602fb2ede144d18cdffd816b">
+        <source>Ready</source>
+        <target>Pripravené</target>
+      </trans-unit>
+      <trans-unit id="1d58aefd5a4726a7ec88cbfcf152af8e">
+        <source>Rebuild every</source>
+        <target>Znova zostavovať každých</target>
+      </trans-unit>
+      <trans-unit id="8092fc81e5c5316cb05b5957f4e82406">
+        <source>Recommended: every %count% hours</source>
+        <target>Odporúčané: každých %count% hod.</target>
+      </trans-unit>
+      <trans-unit id="f5e600165c4c0c22c257372f3da28e1b">
+        <source>Recommended: every hour</source>
+        <target>Odporúčané: každú hodinu</target>
+      </trans-unit>
+      <trans-unit id="63d5049791d9d79d86e9a108b0a999ca">
+        <source>Reference</source>
+        <target>Kód</target>
+      </trans-unit>
+      <trans-unit id="d37b1f6c0512e2118cee17fea015b699">
+        <source>Rejected</source>
+        <target>Zamietnuté</target>
+      </trans-unit>
+      <trans-unit id="1063e38cb53d94d386f21227fcd84717">
+        <source>Remove</source>
+        <target>Odstrániť</target>
+      </trans-unit>
+      <trans-unit id="8eea62084ca7e541d918e823422bd82e">
+        <source>Result</source>
+        <target>Výsledok</target>
+      </trans-unit>
+      <trans-unit id="f1cefec9e2196c672a622347f1fbc325">
+        <source>Resume</source>
+        <target>Obnoviť</target>
+      </trans-unit>
+      <trans-unit id="13cc1f7b2daf32313448c607192405a1">
+        <source>Return policy</source>
+        <target>Podmienky vrátenia tovaru</target>
+      </trans-unit>
+      <trans-unit id="4dec486146820cda3c35b2a8cc63aa78">
+        <source>Returns and shop pages</source>
+        <target>Vrátenie tovaru a stránky obchodu</target>
+      </trans-unit>
+      <trans-unit id="4ab21df768c228b03532d1901398f4ad">
+        <source>Review rejected products</source>
+        <target>Prezrieť zamietnuté produkty</target>
+      </trans-unit>
+      <trans-unit id="e746cab66d7239dc615aa063869ab2d2">
+        <source>Review the upload in Business Hub and fix the errors it shows.</source>
+        <target>Skontrolujte nahratie v Business Hub a opravte chyby, ktoré zobrazí.</target>
+      </trans-unit>
+      <trans-unit id="294df7f1250ae104eb34bd7fb01526d2">
+        <source>Runs</source>
+        <target>Beží</target>
+      </trans-unit>
+      <trans-unit id="6665e3761028c84e1d228de3432229ed">
+        <source>SKU</source>
+        <target>Kód</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Uložiť</target>
+      </trans-unit>
+      <trans-unit id="248336101b461380a4b2391a7625493d">
+        <source>Saved</source>
+        <target>Uložené</target>
+      </trans-unit>
+      <trans-unit id="ca2e1327a40f563d482cd646d1d65a97">
+        <source>Saved. The feed is rebuilt on the next cron run.</source>
+        <target>Uložené. Feed sa znova zostaví pri najbližšom spustení cronu.</target>
+      </trans-unit>
+      <trans-unit id="25f7347236b51a5eae4ba01a7862cb55">
+        <source>Schedule</source>
+        <target>Plán</target>
+      </trans-unit>
+      <trans-unit id="13348442cc6a27032d2b4aa28b75a5d3">
+        <source>Search</source>
+        <target>Hľadať</target>
+      </trans-unit>
+      <trans-unit id="2ba18b8df558ceaabcc89f3a16772a9b">
+        <source>Search only</source>
+        <target>Iba vyhľadávanie</target>
+      </trans-unit>
+      <trans-unit id="d5c6290057e29f667d8546a36f918c4d">
+        <source>See the log</source>
+        <target>Zobraziť denník</target>
+      </trans-unit>
+      <trans-unit id="083dcf47d5258ef6b332a8c4ee446255">
+        <source>Select %name%</source>
+        <target>Označiť: %name%</target>
+      </trans-unit>
+      <trans-unit id="5b7b54d2e06c7a88fffc23dbb938b527">
+        <source>Select all products on this page</source>
+        <target>Označiť všetky produkty na tejto strane</target>
+      </trans-unit>
+      <trans-unit id="26d1ee493c5bc8c1bcef75f9be8ecee9">
+        <source>Select products first.</source>
+        <target>Najprv označte produkty.</target>
+      </trans-unit>
+      <trans-unit id="1e62e6ce22608229f9e7d30baae981ee">
+        <source>Seller</source>
+        <target>Predajca</target>
+      </trans-unit>
+      <trans-unit id="0ec3c0039631aaa3d7ac1e6405153354">
+        <source>Seller details, schedule and the log of every build.</source>
+        <target>Údaje predajcu, plán a denník každého zostavenia.</target>
+      </trans-unit>
+      <trans-unit id="88f7bed6a24843bb3009984258df148b">
+        <source>Seller name</source>
+        <target>Názov predajcu</target>
+      </trans-unit>
+      <trans-unit id="76ed0cb6b352ef8d800892acde850bac">
+        <source>Send additional images</source>
+        <target>Posielať ďalšie obrázky</target>
+      </trans-unit>
+      <trans-unit id="7d1d8d93498806b5eef5e7c9e394c2e2">
+        <source>Sent as plain text, up to 5,000 characters.</source>
+        <target>Posiela sa ako čistý text, najviac 5 000 znakov.</target>
+      </trans-unit>
+      <trans-unit id="f4f70727dc34561dfde1a3c529b6205c">
+        <source>Settings</source>
+        <target>Nastavenia</target>
+      </trans-unit>
+      <trans-unit id="ea9cf7e47ff33b2be14e6dd07cbcefc6">
+        <source>Shipping</source>
+        <target>Doprava</target>
+      </trans-unit>
+      <trans-unit id="e93c33bd1341ab74195430daeb63db13">
+        <source>Shop name</source>
+        <target>Názov obchodu</target>
+      </trans-unit>
+      <trans-unit id="c1069a480848e06782b81b8bea9c0c94">
+        <source>Short description</source>
+        <target>Krátky popis</target>
+      </trans-unit>
+      <trans-unit id="99ca6c712cc6004ecbec53e8adff2cbd">
+        <source>Shown in ChatGPT next to every product. Taken from the shop name.</source>
+        <target>Zobrazuje sa v ChatGPT pri každom produkte. Prevzaté z názvu obchodu.</target>
+      </trans-unit>
+      <trans-unit id="1125985ecf831fcfc15e206f19aa1536">
+        <source>Skip out-of-stock products</source>
+        <target>Vynechať produkty, ktoré nie sú skladom</target>
+      </trans-unit>
+      <trans-unit id="5ebe403c753fab8887366d4d2d760ee3">
+        <source>Something went wrong. Reload the page and try again.</source>
+        <target>Niečo sa pokazilo. Obnovte stránku a skúste to znova.</target>
+      </trans-unit>
+      <trans-unit id="46520e558bde7e2768a57c6728814425">
+        <source>Start empty</source>
+        <target>Začať od nuly</target>
+      </trans-unit>
+      <trans-unit id="3d49a4d1d5599997d690a7d6b8efd97c">
+        <source>Start from an existing feed</source>
+        <target>Začať z existujúceho feedu</target>
+      </trans-unit>
+      <trans-unit id="46a2a41cc6e552044816a2d04634545d">
+        <source>State</source>
+        <target>Stav</target>
+      </trans-unit>
+      <trans-unit id="8aa138c457bbdce1189c8187b3d06ba5">
+        <source>Stock and visibility</source>
+        <target>Sklad a viditeľnosť</target>
+      </trans-unit>
+      <trans-unit id="8284ae5df53e6e7ffc1f2cc67ae68765">
+        <source>Supplier reference</source>
+        <target>Kód dodávateľa</target>
+      </trans-unit>
+      <trans-unit id="6f1bf85c9ebb3c7fa26251e1e335e032">
+        <source>Terms</source>
+        <target>Obchodné podmienky</target>
+      </trans-unit>
+      <trans-unit id="8957b8a4d2d2d8f7e4c5f7a4c365255f">
+        <source>Texts</source>
+        <target>Texty</target>
+      </trans-unit>
+      <trans-unit id="dd046fe57450caa1611c576c65eb018a">
+        <source>The cost is calculated like in the cart: the cheapest carrier that delivers the product to the feed country, with its price for the product's weight or price, handling fee and tax. Products without a calculated cost get a warning.</source>
+        <target>Náklady sa počítajú ako v košíku: najlacnejší dopravca, ktorý doručí produkt do krajiny feedu, s jeho cenou podľa hmotnosti alebo ceny produktu, poplatkom za balné a daňou. Produkty bez vypočítaných nákladov dostanú upozornenie.</target>
+      </trans-unit>
+      <trans-unit id="11be12c20353f8736bdf4982513b61ec">
+        <source>The cost is the carrier's rate for the product's weight or price plus the product's additional shipping cost, with tax. Products without a calculated cost get a warning.</source>
+        <target>Náklady tvorí sadzba dopravcu podľa hmotnosti alebo ceny produktu plus dodatočné náklady na dopravu produktu, vrátane dane. Produkty bez vypočítaných nákladov dostanú upozornenie.</target>
+      </trans-unit>
+      <trans-unit id="32d08d1c38177ca3d4046f99df1efe4c">
+        <source>The cron rebuilds active feeds when products have changed.</source>
+        <target>Cron znova zostavuje aktívne feedy, keď sa zmenili produkty.</target>
+      </trans-unit>
+      <trans-unit id="dd3c562eb60a7107b02b30bd58a5fbad">
+        <source>The current address stops working. Paste the new one in Business Hub.</source>
+        <target>Súčasná adresa prestane fungovať. Vložte novú do Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="8df17accde11c787597763e68f55588f">
+        <source>The feed address does not work yet</source>
+        <target>Adresa feedu zatiaľ nefunguje</target>
+      </trans-unit>
+      <trans-unit id="488b243b12b80b53b1a7e2de2c55d82d">
+        <source>The feed file has not been built yet.</source>
+        <target>Súbor feedu ešte nebol zostavený.</target>
+      </trans-unit>
+      <trans-unit id="b64d9cbf2e1855692ce6770c9294ae29">
+        <source>The feed is on.</source>
+        <target>Feed je zapnutý.</target>
+      </trans-unit>
+      <trans-unit id="19f09fccee32198c1bf244af0aa92be9">
+        <source>The feed is on. The cron rebuilds it when products change.</source>
+        <target>Feed je zapnutý. Cron ho znova zostaví, keď sa zmenia produkty.</target>
+      </trans-unit>
+      <trans-unit id="62ace939eaea4f85635c38b921fc4267">
+        <source>The feed is paused. ChatGPT keeps reading the last file.</source>
+        <target>Feed je pozastavený. ChatGPT číta posledný súbor.</target>
+      </trans-unit>
+      <trans-unit id="7b62c96e69da181dabe57019490f74b1">
+        <source>The feed is saved as a draft. Its address does not work yet.</source>
+        <target>Feed sa uloží ako koncept. Jeho adresa zatiaľ nefunguje.</target>
+      </trans-unit>
+      <trans-unit id="0595d1edcae3e87feda8045ba5f8dea1">
+        <source>The feed was deleted.</source>
+        <target>Feed bol odstránený.</target>
+      </trans-unit>
+      <trans-unit id="31427b9d9543f752d2e59b0bd9c2e81c">
+        <source>The last build at %date% stopped: %reason% ChatGPT kept reading the previous file.</source>
+        <target>Posledné zostavenie (%date%) sa zastavilo: %reason% ChatGPT ďalej čítal predchádzajúci súbor.</target>
+      </trans-unit>
+      <trans-unit id="457b0d1d610f7b25663796a48e59d9a0">
+        <source>The module cannot replace the feed file.</source>
+        <target>Modul nemôže nahradiť súbor feedu.</target>
+      </trans-unit>
+      <trans-unit id="39e8bc196cb733625da6c160ae81c20c">
+        <source>The module cannot write the feed file.</source>
+        <target>Modul nemôže zapísať súbor feedu.</target>
+      </trans-unit>
+      <trans-unit id="4d7507a6f12d470433d4a730351acf77">
+        <source>The module cannot write to its storage folder.</source>
+        <target>Modul nemôže zapisovať do svojho priečinka so súbormi.</target>
+      </trans-unit>
+      <trans-unit id="a49866de51ad24a88f54798851728d19">
+        <source>The price after a catalog discount goes as the sale price. When a discount starts or ends, the feed is rebuilt on the next cron run.</source>
+        <target>Cena po katalógovej zľave sa posiela ako akciová cena. Keď sa zľava začne alebo skončí, feed sa znova zostaví pri najbližšom spustení cronu.</target>
+      </trans-unit>
+      <trans-unit id="b09fec543b64d0b9cfc903c9700c9f23">
+        <source>The product does not go to ChatGPT until this is fixed.</source>
+        <target>Produkt sa do ChatGPT nedostane, kým to neopravíte.</target>
+      </trans-unit>
+      <trans-unit id="1b1c5db70de2385250231afc7860f25d">
+        <source>The product goes to ChatGPT, but it may show less often.</source>
+        <target>Produkt sa do ChatGPT dostane, ale môže sa zobrazovať menej často.</target>
+      </trans-unit>
+      <trans-unit id="b6c8bf7ebf04c005666a7974e877cc6c">
+        <source>The shop accepts returns</source>
+        <target>Obchod prijíma vrátenie tovaru</target>
+      </trans-unit>
+      <trans-unit id="c502a3f219f33991840beae281742680">
+        <source>This feed does not exist in this shop.</source>
+        <target>Tento feed v tomto obchode neexistuje.</target>
+      </trans-unit>
+      <trans-unit id="b78a3223503896721cca1303f776159b">
+        <source>Title</source>
+        <target>Názov</target>
+      </trans-unit>
+      <trans-unit id="2790e7378a48503786625c035b8402ed">
+        <source>Title shortened to 150 characters</source>
+        <target>Názov skrátený na 150 znakov</target>
+      </trans-unit>
+      <trans-unit id="11a3bb446ef70fe8d84351727a181b2a">
+        <source>Turn the feed on</source>
+        <target>Zapnúť feed</target>
+      </trans-unit>
+      <trans-unit id="ebff25f4a366183d5235eaebe1969556">
+        <source>Uninstall the module? Its feeds, settings and files are removed. Feed addresses stop working, so ChatGPT stops getting your products.</source>
+        <target>Odinštalovať modul? Jeho feedy, nastavenia a súbory sa odstránia. Adresy feedov prestanú fungovať, takže ChatGPT prestane dostávať vaše produkty.</target>
+      </trans-unit>
+      <trans-unit id="9258e257348c7e4f8c948d5ca16a35d5">
+        <source>Unknown action.</source>
+        <target>Neznáma akcia.</target>
+      </trans-unit>
+      <trans-unit id="b23b20cb76e51d95aa1f3fa2c7df97f6">
+        <source>Unknown assistant.</source>
+        <target>Neznámy asistent.</target>
+      </trans-unit>
+      <trans-unit id="c227ad77f168e7fd3e21583b324eddf4">
+        <source>Unsaved changes</source>
+        <target>Neuložené zmeny</target>
+      </trans-unit>
+      <trans-unit id="b0f35ad77ae3a7ac7386149d5e492be4">
+        <source>Used for products without their own carriers, and for products that can go with it among others.</source>
+        <target>Pre produkty bez vlastných dopravcov a pre produkty, ktoré môže doručiť spolu s inými.</target>
+      </trans-unit>
+      <trans-unit id="f4ad223145e2ee7de8c5b202f528b399">
+        <source>Variables: {name}, {brand}, {reference}, {attributes}</source>
+        <target>Premenné: {name}, {brand}, {reference}, {attributes}</target>
+      </trans-unit>
+      <trans-unit id="9b1153796d51e62ec980815c1595f417">
+        <source>Visibility in the shop</source>
+        <target>Viditeľnosť v obchode</target>
+      </trans-unit>
+      <trans-unit id="0eaadb4fcb48a0a0ed7bc9868be9fbaa">
+        <source>Warning</source>
+        <target>Upozornenie</target>
+      </trans-unit>
+      <trans-unit id="c1d9e75b9101e6e30742dab21b1a656a">
+        <source>What goes to the feed</source>
+        <target>Čo sa dostane do feedu</target>
+      </trans-unit>
+      <trans-unit id="56abc507eda6d3226af192bf9b0e5d1f">
+        <source>What happens</source>
+        <target>Čo sa stane</target>
+      </trans-unit>
+      <trans-unit id="4e97aeeaa8b15ca1180fcd1f3ac478d1">
+        <source>When</source>
+        <target>Kedy</target>
+      </trans-unit>
+      <trans-unit id="5c5d0a2a4adc9cbd9aba03ea532f85fb">
+        <source>When off, they go to the feed as out of stock or on backorder.</source>
+        <target>Keď je vypnuté, dostanú sa do feedu ako nedostupné alebo na objednávku.</target>
+      </trans-unit>
+      <trans-unit id="0b08bf28bb7067b5107e8c442f2a2ed5">
+        <source>Where it is shown</source>
+        <target>Kde sa zobrazuje</target>
+      </trans-unit>
+      <trans-unit id="106ac730dc4ccc61960a38e4e887c62c">
+        <source>With warnings</source>
+        <target>S upozornením</target>
+      </trans-unit>
+      <trans-unit id="8d1f598102be35ec240ed542434cff73">
+        <source>Without a shipping cost ChatGPT shows it as unknown, not free.</source>
+        <target>Bez nákladov na dopravu ich ChatGPT zobrazí ako neznáme, nie ako dopravu zadarmo.</target>
+      </trans-unit>
+      <trans-unit id="b01208da6fc904a0233790c6fc88006d">
+        <source>You check the products and the mapping, then turn the feed on.</source>
+        <target>Skontrolujete produkty a mapovanie, potom zapnete feed.</target>
+      </trans-unit>
+      <trans-unit id="1e75cc9e007b9f99565e09fe010c946b">
+        <source>You do not have permission to change this.</source>
+        <target>Nemáte oprávnenie to zmeniť.</target>
+      </trans-unit>
+      <trans-unit id="88917d979258d8c15449e660cdd9bc12">
+        <source>You do not have permission to do this, or the page has expired. Reload the page and try again.</source>
+        <target>Nemáte oprávnenie na túto akciu alebo platnosť stránky vypršala. Obnovte stránku a skúste to znova.</target>
+      </trans-unit>
+      <trans-unit id="b42cd3af71fc00ef268910709255320a">
+        <source>You do not have permission to view this.</source>
+        <target>Nemáte oprávnenie to zobraziť.</target>
+      </trans-unit>
+      <trans-unit id="399c9ca1dbeef5ecbe93c66c1a5a4e0c">
+        <source>You paste the feed address in ChatGPT Business Hub.</source>
+        <target>Adresu feedu vložíte do ChatGPT Business Hub.</target>
+      </trans-unit>
+      <trans-unit id="fe006dcf79eae4cbe0e515316f5554ff">
+        <source>Your product feeds for AI shopping assistants and what needs your attention.</source>
+        <target>Vaše produktové feedy pre nákupných asistentov AI a to, čo si vyžaduje vašu pozornosť.</target>
+      </trans-unit>
+      <trans-unit id="b42d7e15a2907fd81fdc0098cf4e461c">
+        <source>Your products in ChatGPT shopping: what goes to the feed and how ChatGPT gets it.</source>
+        <target>Vaše produkty v nákupoch v ChatGPT: čo sa dostane do feedu a ako ho ChatGPT sťahuje.</target>
+      </trans-unit>
+      <trans-unit id="a181a603769c1f98ad927e7367c7aa51">
+        <source>all</source>
+        <target>všetky</target>
+      </trans-unit>
+      <trans-unit id="d41235e0c251a5825ad8a95c87fde24c">
+        <source>brand from manufacturer</source>
+        <target>značka z výrobcu</target>
+      </trans-unit>
+      <trans-unit id="7ce6935e27ee99cb7d671ceb6872a706">
+        <source>brand from shop name</source>
+        <target>značka z názvu obchodu</target>
+      </trans-unit>
+      <trans-unit id="b0b5ccb4a195a07fd3eed14affb8695f">
+        <source>categories</source>
+        <target>kategórie</target>
+      </trans-unit>
+      <trans-unit id="f91b2829bf8603e358094e1dedb6f947">
+        <source>draft</source>
+        <target>koncept</target>
+      </trans-unit>
+      <trans-unit id="d1cc652b86b9858fe78058511716e92f">
+        <source>except</source>
+        <target>okrem</target>
+      </trans-unit>
+      <trans-unit id="7c952ee703b624850bec4fadcb8bf0b8">
+        <source>in stock only</source>
+        <target>iba skladom</target>
+      </trans-unit>
+      <trans-unit id="077326568c4bb9ed153c12c171827a54">
+        <source>manufacturers</source>
+        <target>výrobcovia</target>
+      </trans-unit>
+      <trans-unit id="0dd95f6fc1b6576bdfe038274eb4110b">
+        <source>no GTIN</source>
+        <target>bez GTIN</target>
+      </trans-unit>
+      <trans-unit id="ec2f2f6fc4f10ce87fb735a25ce274b8">
+        <source>no filters</source>
+        <target>bez filtrov</target>
+      </trans-unit>
+      <trans-unit id="452b48830779bb9230e37e9a1d39ab7a">
+        <source>no returns</source>
+        <target>bez vrátenia tovaru</target>
+      </trans-unit>
+      <trans-unit id="a7dc06e811c0bdec43d9e5d6dfa2eba4">
+        <source>no shipping cost</source>
+        <target>bez nákladov na dopravu</target>
+      </trans-unit>
+      <trans-unit id="334c4a4c42fdb79d7ebc3e73b517e6f8">
+        <source>none</source>
+        <target>žiadne</target>
+      </trans-unit>
+      <trans-unit id="fdba4746e8ed1ba8694393b0be6848c3">
+        <source>of %total%</source>
+        <target>z %total%</target>
+      </trans-unit>
+      <trans-unit id="6299ba2cbd9661a5e3872b715521cd6a">
+        <source>only</source>
+        <target>iba</target>
+      </trans-unit>
+      <trans-unit id="319f2b00718d59ae354726e5b3cf0985">
+        <source>returns %days% days</source>
+        <target>vrátenie do %days% dní</target>
+      </trans-unit>
+      <trans-unit id="471f0aac27f64388f0239856dbe50324">
+        <source>shipping from carriers</source>
+        <target>doprava od dopravcov</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -95,7 +95,7 @@ class Quince_Aifeed extends Module
     {
         $this->name = 'quince_aifeed';
         $this->tab = 'market_place';
-        $this->version = '0.1.1';
+        $this->version = '0.1.2';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.2', 'max' => '9.99.99'];
