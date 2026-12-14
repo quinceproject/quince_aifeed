@@ -95,7 +95,7 @@ class Quince_Aifeed extends Module
     {
         $this->name = 'quince_aifeed';
         $this->tab = 'market_place';
-        $this->version = '0.1.2';
+        $this->version = '0.1.3';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.2', 'max' => '9.99.99'];
@@ -312,6 +312,11 @@ class Quince_Aifeed extends Module
         if (property_exists($tab, 'icon')) {
             $tab->icon = 'smart_toy';
         }
+
+        // `wording` jak przy podzakładkach: z niego rdzeń tłumaczy nazwę także
+        // w języku doinstalowanym później. Nazwa modułu zostaje bez tłumaczenia.
+        $tab->wording = 'Quince AI Feed';
+        $tab->wording_domain = self::DOMAIN;
 
         foreach (Language::getLanguages(false) as $language) {
             $tab->name[(int) $language['id_lang']] = 'Quince AI Feed';
